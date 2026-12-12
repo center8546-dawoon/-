@@ -257,3 +257,37 @@ textarea.input { min-height: 90px; resize: vertical; }
   .ptable .pt-model { width: 27%; }
   .ptable td.v button { font-size: 1.15rem; min-height: 50px; }
 }
+
+/* ===== 요금제 · 부가서비스 안내 ===== */
+.container.narrow { max-width: 796px; }
+.info-table-wrap { margin-bottom: 14px; }
+.info-table { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: auto; background: #fff; border: 1.5px solid #C9D3E3; border-radius: 12px; overflow: hidden; font-size: .86rem; font-variant-numeric: tabular-nums; }
+.info-table th, .info-table td { padding: 9px 8px; border-bottom: 1px solid #DCE3EE; border-right: 1px solid #E6EBF3; text-align: left; vertical-align: middle; }
+.info-table tr > *:last-child { border-right: 0; }
+.info-table tbody tr:last-child > * { border-bottom: 0; }
+.info-table thead th { background: #23272F; color: #fff; font-weight: 700; font-size: .8rem; text-align: center; border-right-color: #3A3F49; }
+.info-table thead th.hl { background: #FFE14D; color: #16181D; }
+.info-table .r { text-align: right; white-space: nowrap; }
+.info-table .c, .info-table .mid { text-align: center; }
+.info-table td.mid { color: var(--ink-2); font-size: .82rem; background: #fff !important; border-left: 1px solid #E6EBF3; }
+.info-table .cn { text-align: center; font-weight: 800; white-space: nowrap; }
+.info-table tr.c-skt > * { background: #FFF6F1; }
+.info-table tr.c-kt > * { background: #F2F6FB; }
+.info-table tr.c-lgu > * { background: #FDF2F7; }
+.info-table tr.c-skt .cn { color: #E2531F; } .info-table tr.c-kt .cn { color: #1D2026; } .info-table tr.c-lgu .cn { color: #C2127A; }
+.info-table tr.gstart > * { border-top: 1.5px solid #C9D3E3; }
+.info-table tbody tr.gstart:first-child > * { border-top: 0; }
+.info-table td.hl { background: #FFFBE6 !important; }
+.info-table td.hl b { font-weight: 900; }
+.notice-box { list-style: none; margin: 18px 0 12px; padding: 14px 16px; background: #FFFBE6; border: 1.5px solid #F2DD7A; border-radius: 12px; font-size: .88rem; line-height: 1.6; }
+.notice-box li { position: relative; padding-left: 14px; margin: 3px 0; }
+.notice-box li::before { content: ""; position: absolute; left: 2px; top: .7em; width: 5px; height: 5px; border-radius: 50%; background: var(--ink-2); }
+.notice-box li.strong { color: #D62C2C; font-weight: 700; }
+.notice-box li.strong::before { background: #D62C2C; }
+.disclaimer { margin: 0; padding: 14px 16px; background: #E9F7DD; border: 1.5px solid #CBE8B3; border-radius: 12px; text-align: center; font-size: .88rem; font-weight: 700; color: #2E4A1F; }
+@media (max-width: 480px) {
+  .info-table { font-size: .78rem; }
+  .info-table th, .info-table td { padding: 8px 5px; }
+  .info-table thead th { font-size: .72rem; }
+}
+.info-table .c, .info-table thead th { white-space: nowrap; }

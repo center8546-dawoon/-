@@ -169,6 +169,37 @@
     }).join('');
   }
 
+  /* ----- 요금제 · 부가서비스 안내 ----- */
+  function initPlans(data) {
+    const pt = $('#plan-table'), at = $('#addon-table');
+    if (!pt || !at) return;
+    const cname = (id) => (data.carriers.find((c) => c.id === id) || {}).name || id;
+    const plans = data.carriers.flatMap((c) => (data.plans[c.id] || []).map((p) => ({ c: c.id, p })));
+    const period = S.esc(data.planPeriod || '');
+    pt.insertAdjacentHTML('beforeend', '<thead><tr><th scope="col">통신사</th><th scope="col">요금제명</th><th scope="col" class="r">월 요금</th><th scope="col">유지 기간</th></tr></thead><tbody>' +
+      plans.map((x, i) => '<tr class="c-' + x.c + '"><th scope="row" class="cn">' + S.esc(cname(x.c)) +
+        (/번호이동/.test(x.p.name) ? ' 이동' : /기기변경/.test(x.p.name) ? ' 기변' : '') + '</th><td>' +
+        S.esc(x.p.name.replace(/\s*\((번호이동|기기변경) 기준\)/, '')) + '</td><td class="r">' + (S.isNum(x.p.price) ? S.won(x.p.price) : S.ASK) + '</td>' +
+        (i === 0 ? '<td rowspan="' + plans.length + '" class="mid">' + period + '</td>' : '') + '</tr>').join('') + '</tbody>');
+
+    const extra = (a) => S.isNum(a.surcharge) ? '+' + (a.surcharge % 10000 === 0 ? (a.surcharge / 10000) + '만원' : S.won(a.surcharge)) : '–';
+    at.insertAdjacentHTML('beforeend', '<thead><tr><th scope="col">통신사</th><th scope="col">부가서비스</th><th scope="col" class="r">월 요금</th><th scope="col">기간</th><th scope="col" class="r hl">미가입 시 추가금</th></tr></thead><tbody>' +
+      data.carriers.map((c) => {
+        const list = data.addons[c.id] || [];
+        return list.map((a, i) => '<tr class="c-' + c.id + (i === 0 ? ' gstart' : '') + '">' +
+          (i === 0 ? '<th scope="rowgroup" rowspan="' + list.length + '" class="cn">' + S.esc(c.name) + '</th>' : '') +
+          '<td>' + S.esc(a.name) + '</td><td class="r">' + (S.isNum(a.price) ? S.won(a.price) : (a.note ? S.esc(a.note) : S.ASK)) + '</td><td class="c">' +
+          S.esc(a.period || '') + '</td><td class="r hl"><b>' + extra(a) + '</b></td></tr>').join('');
+      }).join('') + '</tbody>');
+
+    const rate = data.settings && S.isNum(data.settings.installmentAnnualRate) ? data.settings.installmentAnnualRate : '';
+    $('#addon-notes').innerHTML = (data.addonNotes || []).map((n) =>
+      '<li' + (n.strong ? ' class="strong"' : '') + '>' + S.esc(n.text.replace('{rate}', rate)) + '</li>').join('');
+    if (!data.addonNotes || !data.addonNotes.length) $('#addon-notes').hidden = true;
+    const disc = $('#price-disclaimer');
+    if (data.priceDisclaimer) disc.textContent = data.priceDisclaimer; else disc.hidden = true;
+  }
+
   /* ----- 보험·케어 ----- */
   function initInsurance(data) {
     // 상품 묶음(group)마다 접이식으로: 첫 묶음만 펼쳐 두고 나머지는 눌러서 보기
@@ -209,6 +240,7 @@
     S.loadData().then((data) => {
       initSlider(data);
       const getCarrier = initBoard(data);
+      initPlans(data);
       initLinks(data);
       initInsurance(data);
       if (data.priceNote) { const n = document.getElementById("price-note"); if (n) n.textContent = data.priceNote; }

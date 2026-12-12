@@ -101,6 +101,18 @@
     }
   ],
 
+  "planPeriod": "공통지원금 186일 유지",
+
+  "addonNotes": [
+    { "text": "부가서비스와 결합은 필수가 아니며, 원하시는 것만 골라서 가입하실 수 있어요." },
+    { "text": "도어가드·보람상조·소노상조·007국제전화·M보험플러스는 가입하지 않으셔도 돼요. (보험 이중 가입도 필요 없어요)" },
+    { "text": "00700 국제전화 6개월, M케어 폰교체 보험 6개월 사용을 요구하지 않아요.", "strong": true },
+    { "text": "워치 개통 후 반납 조건이 없어요. 워치를 판매점에 반납하실 필요가 없어요.", "strong": true },
+    { "text": "기존에 부가서비스를 쓰고 계신 분은 추가금이 생겨요." },
+    { "text": "할부로 개통하면 할부 이자 연 {rate}%가 따로 붙어요." }
+  ],
+  "priceDisclaimer": "시세는 통신사 정책에 따라 바뀔 수 있으며, 최종 금액은 매장 상담 때 확정됩니다.",
+
   "plans": {
     "skt": [
       { "id": "skt-best109", "name": "베스트109 (T우주)", "price": 109000 }
@@ -116,18 +128,18 @@
 
   "addons": {
     "skt": [
-      { "id": "skt-smartcall3", "name": "마이스마트콜3", "price": 3500, "period": "M+1" },
-      { "id": "skt-tallcare", "name": "T ALL케어 보험", "price": null, "period": "M+1", "note": "기종별 상이" }
+      { "id": "skt-smartcall3", "name": "마이스마트콜3", "price": 3500, "period": "M+1", "surcharge": 20000 },
+      { "id": "skt-tallcare", "name": "T ALL케어 보험", "price": null, "period": "M+1", "note": "기종별 상이", "surcharge": 20000 }
     ],
     "kt": [
-      { "id": "kt-pilsu", "name": "필수팩", "price": 9900, "period": "M+4" },
-      { "id": "kt-tving-sb", "name": "티빙베이직 + 스타벅스", "price": 9500, "period": "M+3" },
-      { "id": "kt-365care", "name": "365폰케어 파손보험", "price": null, "period": "M+3", "note": "기종별 상이" }
+      { "id": "kt-pilsu", "name": "필수팩", "price": 9900, "period": "M+4", "surcharge": 50000 },
+      { "id": "kt-tving-sb", "name": "티빙베이직 + 스타벅스", "price": 9500, "period": "M+3", "surcharge": 50000 },
+      { "id": "kt-365care", "name": "365폰케어 파손보험", "price": null, "period": "M+3", "note": "기종별 상이", "surcharge": 20000 }
     ],
     "lgu": [
-      { "id": "lgu-kyobo", "name": "교보문고sam + 구글원", "price": 16500, "period": "100일" },
-      { "id": "lgu-vcoloring", "name": "V컬러링음악감상 + 벨링콘텐츠팩", "price": 15400, "period": "100일" },
-      { "id": "lgu-phonepass", "name": "폰교체패스", "price": null, "period": "100일", "note": "기종별 상이" }
+      { "id": "lgu-kyobo", "name": "교보문고sam + 구글원", "price": 16500, "period": "100일", "surcharge": 50000 },
+      { "id": "lgu-vcoloring", "name": "V컬러링음악감상 + 벨링콘텐츠팩", "price": 15400, "period": "100일", "surcharge": 40000 },
+      { "id": "lgu-phonepass", "name": "폰교체패스", "price": null, "period": "100일", "note": "기종별 상이", "surcharge": 30000 }
     ]
   },
 
