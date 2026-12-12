@@ -229,3 +229,31 @@ textarea.input { min-height: 90px; resize: vertical; }
   .pt-type { font-size: .78rem; }
 }
 .tabs button[aria-selected="true"] { color: var(--brand); }
+
+/* ===== 시세표: 칸 테두리 + 좁은 폭 (2차) ===== */
+#price .pt-legend, #price #board, #price .board-note, #price #carrier-tabs { max-width: 760px; margin-left: auto; margin-right: auto; }
+#price .section-head { max-width: 760px; margin-left: auto; margin-right: auto; }
+.ptable { border: 1.5px solid #C9D3E3; border-radius: 12px; overflow: hidden; }
+.ptable thead th { position: static; }
+.ptable th, .ptable td { border-bottom: 1px solid #DCE3EE; border-right: 1px solid #E6EBF3; }
+.ptable tr > *:last-child { border-right: 0; }
+.ptable .cfirst { border-left: 1.5px solid #C9D3E3; }
+.ptable thead tr:first-child th, .ptable thead tr:nth-child(2) th { height: auto; }
+.ptable thead tr:first-child th { padding: 8px 2px 6px; }
+.ptable thead tr:nth-child(2) th { padding: 5px 2px; border-bottom: 1.5px solid #C9D3E3; }
+.pt-carrier { border-left: 0; }
+.ptable thead .pt-model { background: #F4F7FB; border-bottom: 1.5px solid #C9D3E3; }
+.ptable tbody .pt-model { background: #fff; }
+.ptable tbody .pt-model button { padding: 8px 6px 8px 10px; }
+.ptable td.v.c-skt { background: #FFFAF6; }
+.ptable td.v.c-kt  { background: #F8FAFC; }
+.ptable td.v.c-lgu { background: #FFF8FB; }
+.ptable td.v button { min-height: 46px; font-size: 1.05rem; }
+.ptable.mode-one td.v button { font-size: 1.25rem; }
+.pt-grp th { padding: 6px 12px; font-size: .85rem; border-right: 0; }
+.ptable tbody tr:hover td.v { background: #EEF4FF; }
+.ptable tbody tr:hover th.pt-model { background: #F5F8FF; }
+@media (min-width: 720px) {
+  .ptable .pt-model { width: 27%; }
+  .ptable td.v button { font-size: 1.15rem; min-height: 50px; }
+}

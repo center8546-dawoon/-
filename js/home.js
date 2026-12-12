@@ -92,14 +92,15 @@
       '<button type="button" role="tab" id="tab-' + c.id + '" aria-controls="board" data-c="' + c.id + '">' + S.esc(c.name) + '</button>'
     ).join('');
 
-    function cell(p, cid, tid) {
+    function cell(p, cid, tid, first) {
+      const k = " c-" + cid + (first ? " cfirst" : "");
       const attrs = ' data-open="' + S.esc(p.id) + '" data-c="' + cid + '" data-type="' + tid + '"';
       const has = p.prices && p.prices[cid] && Object.keys(p.prices[cid]).length;
-      if (!has) return '<td class="v na"' + '>–</td>';
+      if (!has) return '<td class="v na' + k + '">–</td>';
       const d = S.devicePrice(p, cid, tid, 'support');
-      if (!d) return '<td class="v ask"' + attrs + ' title="매장 문의"><button type="button">문의</button></td>';
+      if (!d) return '<td class="v ask' + k + '"' + attrs + ' title="매장 문의"><button type="button">문의</button></td>';
       const man = Math.round(d.raw / 10000);
-      return '<td class="v' + (man < 0 ? ' neg' : '') + '"' + attrs + '><button type="button" aria-label="' +
+      return '<td class="v' + k + (man < 0 ? ' neg' : '') + '"' + attrs + '><button type="button" aria-label="' +
         S.esc(p.name) + ' 기기값 ' + man + '만원">' + man + '</button></td>';
     }
 
@@ -118,10 +119,10 @@
       let html = '<table class="ptable ' + (current === 'all' ? 'mode-all' : 'mode-one') + '">' +
         '<caption class="sr-only">기종별 기기값 시세표 (단위 만원)</caption><thead><tr>' +
         '<th rowspan="2" scope="col" class="pt-model">모델 · 출고가</th>' +
-        carriers.map((c) => '<th colspan="' + types.length + '" scope="colgroup" class="pt-carrier c-' + c.id + '">' + S.esc(c.name) +
+        carriers.map((c) => '<th colspan="' + types.length + '" scope="colgroup" class="pt-carrier cfirst c-' + c.id + '">' + S.esc(c.name) +
           (c.planLabel ? '<small>' + S.esc(c.planLabel) + '</small>' : '') + '</th>').join('') +
         '</tr><tr>' +
-        carriers.map((c) => types.map((t) => '<th scope="col" class="pt-type c-' + c.id + '">' + t.name.replace(/^(..)(..)$/, '$1<br>$2') + '</th>').join('')).join('') +
+        carriers.map((c) => types.map((t, i) => '<th scope="col" class="pt-type c-' + c.id + (i === 0 ? ' cfirst' : '') + '">' + t.name.replace(/^(..)(..)$/, '$1<br>$2') + '</th>').join('')).join('') +
         '</tr></thead><tbody>';
 
       const groups = [];
@@ -138,7 +139,7 @@
             (current !== 'all' ? ' data-c="' + current + '"' : '') + '>' +
             '<b>' + S.esc(shortName(p)) + '</b>' + (p.featured ? '<i class="tag">추천</i>' : '') +
             '<small>' + (S.isNum(p.releasePrice) ? p.releasePrice.toLocaleString('ko-KR') : S.ASK) + '</small></button></th>' +
-            carriers.map((c) => types.map((t) => cell(p, c.id, t.id)).join('')).join('') + '</tr>';
+            carriers.map((c) => types.map((t, i) => cell(p, c.id, t.id, i === 0)).join('')).join('') + '</tr>';
         });
       });
       html += '</tbody></table>';
