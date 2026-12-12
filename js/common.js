@@ -93,9 +93,18 @@
     }
   }
 
+  // 약도: 키 없이 쓰는 구글 지도 임베드. 좌표(lat,lng)가 있으면 좌표로, 없으면 주소로 위치를 찾음
+  function mapEmbed(b) {
+    const q = (b.lat && b.lng) ? (b.lat + ',' + b.lng) : (b.mapQuery || b.address || '').trim();
+    if (!q) return '';
+    const src = 'https://maps.google.com/maps?q=' + encodeURIComponent(q) + '&z=17&hl=ko&output=embed';
+    return '<div class="branch-map"><iframe src="' + esc(src) + '" title="' + esc(b.name) + ' 약도" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>';
+  }
+
   function branchCard(b) {
     const l = mapLinks(b);
-    return '<article class="card branch-card">' +
+    const m = mapEmbed(b);
+    return '<article class="card branch-card' + (m ? ' has-map' : '') + '"><div class="branch-body">' +
       '<h3><span>' + esc(b.name) + '</span><a class="muted" href="/' + esc(b.slug) + '/">자세히 ›</a></h3>' +
       '<dl>' +
       '<dt>주소</dt><dd>' + esc(b.address) + '</dd>' +
@@ -107,7 +116,7 @@
       '<a class="btn btn-outline" href="' + esc(l.route) + '" target="_blank" rel="noopener">길찾기</a>' +
       '<a class="btn btn-outline" href="' + telHref(b.phone) + '">전화하기</a>' +
       '<a class="btn btn-primary" href="/reserve/?branch=' + encodeURIComponent(b.slug) + '">상담 예약</a>' +
-      '</div></article>';
+      '</div></div>' + m + '</article>';
   }
 
   function showError(el, err) {
