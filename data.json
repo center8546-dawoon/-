@@ -1,0 +1,218 @@
+{
+  "updated": "2026-12-12",
+  "priceNote": "공통지원금은 기준 요금제(SKT 베스트109 · KT 번호이동 초이스120 / 기기변경 초이스110 · LG U+ 플러스플랜115) 기준이며, 공통지원금을 받으면 요금제를 186일 유지해야 합니다. 추가지원금은 매장 문의.",
+
+  "store": {
+    "name": "휴대폰성지 초곡점",
+    "region": "포항 초곡",
+    "kakao": "https://pf.kakao.com/_NpZgb",
+    "naverBooking": "",
+    "business": { "company": "휴대폰성지초곡점 (센터모바일)", "ceo": "이다운", "regNo": "387-14-00980" },
+    "branches": [
+      {
+        "slug": "chogok",
+        "name": "휴대폰성지 초곡점",
+        "address": "경북 포항시 북구 흥해읍 초곡지구로52번길 38-9",
+        "phone": "054-261-7997",
+        "hours": ["월–토 11:00 – 20:00", "일요일 휴무"],
+        "naverMap": "https://map.naver.com/p/entry/place/1076151443",
+        "lat": null,
+        "lng": null,
+        "directions": "초곡 삼구트리니엔 상가라인, 지니스안경 맞은편"
+      }
+    ]
+  },
+
+  "settings": {
+    "installmentMonths": 24,
+    "installmentAnnualRate": 5.9,
+    "selectDiscountRate": 0.25
+  },
+
+  "carriers": [
+    { "id": "skt", "name": "SKT" },
+    { "id": "kt", "name": "KT" },
+    { "id": "lgu", "name": "LG U+" }
+  ],
+
+  "phones": [
+    {
+      "id": "fold8-wide", "name": "갤럭시 Z 폴드8 와이드", "image": "", "featured": true,
+      "releasePrice": 2278100,
+      "prices": {
+        "skt": { "mnp": { "common": 600000, "extra": null }, "change": { "common": 600000, "extra": null } },
+        "kt":  { "mnp": { "common": 600000, "extra": null }, "change": { "common": 600000, "extra": null } },
+        "lgu": { "mnp": { "common": 600000, "extra": null }, "change": { "common": 600000, "extra": null } }
+      }
+    },
+    {
+      "id": "fold8-ultra", "name": "갤럭시 Z 폴드8 울트라", "image": "", "featured": false,
+      "releasePrice": 2577300,
+      "prices": {
+        "kt":  { "mnp": { "common": 500000, "extra": null }, "change": { "common": 500000, "extra": null } },
+        "lgu": { "mnp": { "common": 700000, "extra": null }, "change": { "common": 700000, "extra": null } }
+      }
+    },
+    {
+      "id": "flip8", "name": "갤럭시 Z 플립8", "image": "", "featured": false,
+      "releasePrice": 1683000,
+      "prices": {
+        "skt": { "mnp": { "common": 500000, "extra": null }, "change": { "common": 500000, "extra": null } },
+        "kt":  { "mnp": { "common": 500000, "extra": null }, "change": { "common": 500000, "extra": null } },
+        "lgu": { "mnp": { "common": 700000, "extra": null }, "change": { "common": 700000, "extra": null } }
+      }
+    },
+    {
+      "id": "s26", "name": "갤럭시 S26", "image": "", "featured": true,
+      "releasePrice": 1403600,
+      "prices": {
+        "skt": { "mnp": { "common": 750000, "extra": null }, "change": { "common": 750000, "extra": null } },
+        "kt":  { "mnp": { "common": 750000, "extra": null }, "change": { "common": 750000, "extra": null } },
+        "lgu": { "mnp": { "common": 750000, "extra": null }, "change": { "common": 750000, "extra": null } }
+      }
+    },
+    {
+      "id": "s26-ultra", "name": "갤럭시 S26 울트라", "image": "", "featured": false,
+      "releasePrice": 1797400,
+      "prices": {
+        "skt": { "mnp": { "common": 600000, "extra": null }, "change": { "common": 600000, "extra": null } },
+        "kt":  { "mnp": { "common": 600000, "extra": null }, "change": { "common": 600000, "extra": null } },
+        "lgu": { "mnp": { "common": 600000, "extra": null }, "change": { "common": 600000, "extra": null } }
+      }
+    },
+    {
+      "id": "iphone17", "name": "아이폰 17", "image": "", "featured": false,
+      "releasePrice": 1452000,
+      "prices": {
+        "skt": { "mnp": { "common": 450000, "extra": null }, "change": { "common": 450000, "extra": null } }
+      }
+    },
+    {
+      "id": "iphone18pro", "name": "아이폰 18 Pro", "image": "", "featured": true,
+      "releasePrice": 1991000,
+      "prices": {
+        "skt": { "mnp": { "common": 450000, "extra": null }, "change": { "common": 450000, "extra": null } },
+        "kt":  { "mnp": { "common": 450000, "extra": null }, "change": { "common": 450000, "extra": null } },
+        "lgu": { "mnp": { "common": 450000, "extra": null }, "change": { "common": 450000, "extra": null } }
+      }
+    }
+  ],
+
+  "plans": {
+    "skt": [
+      { "id": "skt-best109", "name": "베스트109 (T우주)", "price": 109000 }
+    ],
+    "kt": [
+      { "id": "kt-choice120", "name": "초이스 120 유튜브 프리미엄 (번호이동 기준)", "price": 120000 },
+      { "id": "kt-choice110", "name": "초이스 110 유튜브 프리미엄 (기기변경 기준)", "price": 110000 }
+    ],
+    "lgu": [
+      { "id": "lgu-plus115", "name": "플러스플랜115 (티빙)", "price": 115000 }
+    ]
+  },
+
+  "addons": {
+    "skt": [
+      { "id": "skt-smartcall3", "name": "마이스마트콜3", "price": 3500, "period": "M+1" },
+      { "id": "skt-tallcare", "name": "T ALL케어 보험", "price": null, "period": "M+1", "note": "기종별 상이" }
+    ],
+    "kt": [
+      { "id": "kt-pilsu", "name": "필수팩", "price": 9900, "period": "M+4" },
+      { "id": "kt-tving-sb", "name": "티빙베이직 + 스타벅스", "price": 9500, "period": "M+3" },
+      { "id": "kt-365care", "name": "365폰케어 파손보험", "price": null, "period": "M+3", "note": "기종별 상이" }
+    ],
+    "lgu": [
+      { "id": "lgu-kyobo", "name": "교보문고sam + 구글원", "price": 16500, "period": "100일" },
+      { "id": "lgu-vcoloring", "name": "V컬러링음악감상 + 벨링콘텐츠팩", "price": 15400, "period": "100일" },
+      { "id": "lgu-phonepass", "name": "폰교체패스", "price": null, "period": "100일", "note": "기종별 상이" }
+    ]
+  },
+
+  "insurance": {
+    "skt": [
+      { "group": "T 올케어+6 (분실·파손·케어)", "name": "폴드 (Z 폴드)", "price": 12400 },
+      { "group": "T 올케어+6 (분실·파손·케어)", "name": "플립 (Z 플립)", "price": 9800 },
+      { "group": "T 올케어+6 (분실·파손·케어)", "name": "파손F (폴더블 파손)", "price": 9100 },
+      { "group": "T 올케어+6 (분실·파손·케어)", "name": "고급 (안드로이드 100만원 이상)", "price": 9000 },
+      { "group": "T 올케어+6 (분실·파손·케어)", "name": "일반 (안드로이드 100만원 미만)", "price": 7100 },
+      { "group": "T 올케어+6 (분실·파손·케어)", "name": "파손 (안드로이드 파손)", "price": 6500 },
+      { "group": "T 올케어+6 (분실·파손·케어)", "name": "i고급 (아이폰 150만원 이상)", "price": 9800 },
+      { "group": "T 올케어+6 (분실·파손·케어)", "name": "i일반 (아이폰 150만원 미만)", "price": 8000 },
+      { "group": "T 올케어+6 (분실·파손·케어)", "name": "i파손 (아이폰 파손)", "price": 6900 },
+      { "group": "T 올케어+6 (분실·파손·케어)", "name": "i파손F (아이폰 Duo 파손)", "price": 15200 },
+      { "group": "T 올케어+6 스위치 (리뉴폰 교체형)", "name": "폴드", "price": 14000 },
+      { "group": "T 올케어+6 스위치 (리뉴폰 교체형)", "name": "플립", "price": 11400 },
+      { "group": "T 올케어+6 스위치 (리뉴폰 교체형)", "name": "파손F (폴더블 파손)", "price": 10700 },
+      { "group": "T 올케어+6 스위치 (리뉴폰 교체형)", "name": "고급", "price": 10600 },
+      { "group": "T 올케어+6 스위치 (리뉴폰 교체형)", "name": "일반", "price": 8700 },
+      { "group": "T 올케어+6 스위치 (리뉴폰 교체형)", "name": "파손 (안드로이드 파손)", "price": 8100 },
+      { "group": "T 올케어+6 스위치 (리뉴폰 교체형)", "name": "i고급", "price": 11400 },
+      { "group": "T 올케어+6 스위치 (리뉴폰 교체형)", "name": "i일반", "price": 9600 },
+      { "group": "T 올케어+6 스위치 (리뉴폰 교체형)", "name": "i파손 (아이폰 파손)", "price": 8500 },
+      { "group": "단독형 · 아이폰 제휴", "name": "파손6 i파손", "price": 4100 },
+      { "group": "단독형 · 아이폰 제휴", "name": "파손6 i파손F", "price": 13200 },
+      { "group": "단독형 · 아이폰 제휴", "name": "T 아이폰파손 (Duo·18·17)", "price": null, "note": "7,100 ~ 17,000원" }
+    ],
+    "kt": [
+      { "group": "365 폰케어 (분실·파손·배터리·교체)", "name": "폴드 (Z 폴드)", "price": 14000 },
+      { "group": "365 폰케어 (분실·파손·배터리·교체)", "name": "VVIP (100만원 이상, 폴드 제외)", "price": 10500 },
+      { "group": "365 폰케어 (분실·파손·배터리·교체)", "name": "고급 (60만원 이상, 폴드 제외)", "price": 7500 },
+      { "group": "365 폰케어 (분실·파손·배터리·교체)", "name": "일반 (출고가 무관)", "price": 6500 },
+      { "group": "365 폰케어 (분실·파손·배터리·교체)", "name": "파손 (파손 전용)", "price": 5900 },
+      { "group": "365 폰케어 심플 (실속 단독형)", "name": "폴드 (Z 폴드)", "price": 15000 },
+      { "group": "365 폰케어 심플 (실속 단독형)", "name": "고급 (150만원 이상, 폴드 제외)", "price": 12000 },
+      { "group": "365 폰케어 심플 (실속 단독형)", "name": "일반 (150만원 미만, 폴드 제외)", "price": 8500 },
+      { "group": "아이폰 추가 · 반납형 (폰체인지)", "name": "iDuo (폰케어_iDuo)", "price": 15000 },
+      { "group": "아이폰 추가 · 반납형 (폰체인지)", "name": "18 파손 (아이폰 18 파손)", "price": 7000 },
+      { "group": "아이폰 추가 · 반납형 (폰체인지)", "name": "i18+ (18 Pro · Max)", "price": 11000 },
+      { "group": "아이폰 추가 · 반납형 (폰체인지)", "name": "폰체인지 iDuo (24개월 50%)", "price": 6500 },
+      { "group": "아이폰 추가 · 반납형 (폰체인지)", "name": "폰체인지 i18 (24개월 50%)", "price": 5000 }
+    ],
+    "lgu": [
+      { "group": "폰안심패스 (분실·파손·침수·케어)", "name": "폴드/플립 (Z 폴드·플립)", "price": 10500 },
+      { "group": "폰안심패스 (분실·파손·침수·케어)", "name": "F/F 파손 (폴더블 파손)", "price": 9500 },
+      { "group": "폰안심패스 (분실·파손·침수·케어)", "name": "고급 (안드로이드 100만원 이상)", "price": 8700 },
+      { "group": "폰안심패스 (분실·파손·침수·케어)", "name": "일반 (안드로이드 50~100만원)", "price": 6600 },
+      { "group": "폰안심패스 (분실·파손·침수·케어)", "name": "라이트 (안드로이드 50만원 미만)", "price": 5100 },
+      { "group": "폰안심패스 (분실·파손·침수·케어)", "name": "파손 고급 (안드로이드)", "price": 6200 },
+      { "group": "폰안심패스 (분실·파손·침수·케어)", "name": "파손 일반 (안드로이드)", "price": 4900 },
+      { "group": "폰안심패스 (분실·파손·침수·케어)", "name": "i고급 (아이폰 150만원 이상)", "price": 10000 },
+      { "group": "폰안심패스 (분실·파손·침수·케어)", "name": "i일반 (아이폰 100~150만원)", "price": 8000 },
+      { "group": "폰안심패스 (분실·파손·침수·케어)", "name": "i라이트 (아이폰 보급형)", "price": 5700 },
+      { "group": "폰안심패스 (분실·파손·침수·케어)", "name": "파손 고급 (아이폰)", "price": 5000 },
+      { "group": "폰안심패스 (분실·파손·침수·케어)", "name": "파손 일반 (아이폰)", "price": 4800 },
+      { "group": "폰교체패스 (3년·2회 교체 / 1년 내 가입)", "name": "50 / 100 (100만원 미만)", "price": null, "note": "파납 5,990원 / 즐고가 7,990원" },
+      { "group": "폰교체패스 (3년·2회 교체 / 1년 내 가입)", "name": "150 / 200 (100~200만원)", "price": null, "note": "파납 9,990원 / 즐고가 12,990원" },
+      { "group": "폰교체패스 (3년·2회 교체 / 1년 내 가입)", "name": "250 / 300 (200만원 이상)", "price": null, "note": "파납 13,990원 / 즐고가 15,990원" },
+      { "group": "폰교체패스 (3년·2회 교체 / 1년 내 가입)", "name": "폴드/플립 (Z 폴드·플립)", "price": 13990 },
+      { "group": "폰교체패스 (3년·2회 교체 / 1년 내 가입)", "name": "폰교체 슬림 (실속 반납형)", "price": null, "note": "3,990 ~ 9,990원" },
+      { "group": "아이폰 보상패스 (반납형)", "name": "70% (Duo · 6~14개월 반납)", "price": 18000 },
+      { "group": "아이폰 보상패스 (반납형)", "name": "50% (24개월 후 반납)", "price": 5000 }
+    ]
+  },
+  "officialLinks": {
+    "skt": {
+      "support": "https://shop.tworld.co.kr/",
+      "plans": "https://www.tworld.co.kr/",
+      "addons": "https://www.tworld.co.kr/",
+      "wired": "https://www.skbroadband.com/",
+      "cards": "https://www.tworld.co.kr/"
+    },
+    "kt": {
+      "support": "https://shop.kt.com/",
+      "plans": "https://product.kt.com/",
+      "addons": "https://product.kt.com/",
+      "wired": "https://product.kt.com/",
+      "cards": "https://shop.kt.com/"
+    },
+    "lgu": {
+      "support": "https://www.lguplus.com/",
+      "plans": "https://www.lguplus.com/",
+      "addons": "https://www.lguplus.com/",
+      "wired": "https://www.lguplus.com/",
+      "cards": "https://www.lguplus.com/"
+    }
+  },
+
+  "reviews": []
+}

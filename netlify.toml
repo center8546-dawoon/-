@@ -1,0 +1,16 @@
+# 빌드 없이 폴더 그대로 올리는 정적 사이트
+[build]
+  publish = "."
+
+# 가격 파일은 늘 새로 받게 (가격 바꾸면 바로 반영)
+[[headers]]
+  for = "/data.json"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "SAMEORIGIN"

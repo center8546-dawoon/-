@@ -1,0 +1,130 @@
+/* 모든 페이지 공통: data.json 읽기, 금액 표시, 매장 정보 채우기 */
+(function () {
+  'use strict';
+
+  const TYPES = [
+    { id: 'mnp', name: '번호이동' },
+    { id: 'change', name: '기기변경' },
+    { id: 'new', name: '신규' }
+  ];
+  const ASK = '매장 문의';
+
+  const isNum = (v) => typeof v === 'number' && isFinite(v);
+  const won = (n) => Math.round(n).toLocaleString('ko-KR') + '원';
+  const round10k = (n) => Math.round(n / 10000) * 10000;
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const telHref = (t) => 'tel:' + String(t || '').replace(/[^0-9+]/g, '');
+
+  let dataPromise = null;
+  function loadData() {
+    if (!dataPromise) {
+      dataPromise = fetch('/data.json', { cache: 'no-cache' }).then((r) => {
+        if (!r.ok) throw new Error('data.json을 불러오지 못했습니다 (' + r.status + ')');
+        return r.json();
+      });
+    }
+    return dataPromise;
+  }
+
+  /**
+   * 기기값 계산. 값이 하나라도 없으면 null → 화면에는 "매장 문의".
+   * contract: 'support'(공시지원금) | 'select'(선택약정: 공통지원금 없음)
+   */
+  function devicePrice(phone, carrierId, typeId, contract) {
+    const p = phone && phone.prices && phone.prices[carrierId] && phone.prices[carrierId][typeId];
+    if (!p || !isNum(phone.releasePrice)) return null;
+    const common = contract === 'select' ? 0 : p.common;
+    const extra = contract === 'select' ? (isNum(p.selectExtra) ? p.selectExtra : p.extra) : p.extra;
+    if (!isNum(common) || !isNum(extra)) return null;
+    return {
+      release: phone.releasePrice,
+      common: common,
+      extra: extra,
+      device: Math.max(0, phone.releasePrice - common - extra)
+    };
+  }
+
+  /** 월 할부금 (원리금 균등). 연 이율 0이면 단순 나눔 */
+  function monthlyInstallment(principal, months, annualRate) {
+    if (!principal || !months) return 0;
+    const r = (annualRate || 0) / 100 / 12;
+    if (!r) return principal / months;
+    return (principal * r) / (1 - Math.pow(1 + r, -months));
+  }
+
+  function fmtDate(s) {
+    if (!s) return '';
+    const m = String(s).match(/(\d{4})-(\d{2})-(\d{2})/);
+    return m ? m[1] + '.' + m[2] + '.' + m[3] : s;
+  }
+
+  function mapLinks(b) {
+    const q = encodeURIComponent((b.mapQuery || b.address || '').trim());
+    const map = b.naverMap || ('https://map.naver.com/p/search/' + q);
+    // 길찾기: 좌표(lat,lng)가 있으면 카카오맵 길찾기로 바로, 없으면 지도 검색 화면
+    const route = b.routeUrl ||
+      (isNum(b.lat) && isNum(b.lng)
+        ? 'https://map.kakao.com/link/to/' + encodeURIComponent(b.name || '매장') + ',' + b.lat + ',' + b.lng
+        : 'https://map.kakao.com/link/search/' + q);
+    return { map: map, route: route };
+  }
+
+  /* 페이지 안의 data-store="..." 자리에 매장 정보를 채움 */
+  function fillStore(data) {
+    const s = data.store || {};
+    const main = (s.branches || [])[0] || {};
+    document.querySelectorAll('[data-store="name"]').forEach((el) => { el.textContent = s.name || ''; });
+    document.querySelectorAll('[data-store="region"]').forEach((el) => { el.textContent = s.region || ''; });
+    document.querySelectorAll('[data-store="updated"]').forEach((el) => { el.textContent = fmtDate(data.updated); });
+    // 주소가 비어 있으면 그 링크는 숨김 (예: 네이버 예약을 아직 안 쓰는 경우)
+    document.querySelectorAll('[data-href="kakao"]').forEach((el) => { if (s.kakao) el.href = s.kakao; else el.hidden = true; });
+    document.querySelectorAll('[data-href="booking"]').forEach((el) => { if (s.naverBooking) el.href = s.naverBooking; else el.hidden = true; });
+    document.querySelectorAll('[data-href="tel"]').forEach((el) => { if (main.phone) el.href = telHref(main.phone); });
+    document.querySelectorAll('[data-store="biz"]').forEach((el) => {
+      const b = s.business || {};
+      el.textContent = [b.company && '상호 ' + b.company, b.ceo && '대표 ' + b.ceo, b.regNo && '사업자등록번호 ' + b.regNo].filter(Boolean).join(' · ');
+    });
+    const fb = document.querySelector('[data-store="footer-branches"]');
+    if (fb) {
+      fb.innerHTML = (s.branches || []).map((b) =>
+        '<li><a href="/' + esc(b.slug) + '/">' + esc(b.name) + '</a> · <a href="' + telHref(b.phone) + '">' + esc(b.phone) + '</a></li>'
+      ).join('');
+    }
+  }
+
+  function branchCard(b) {
+    const l = mapLinks(b);
+    return '<article class="card branch-card">' +
+      '<h3><span>' + esc(b.name) + '</span><a class="muted" href="/' + esc(b.slug) + '/">자세히 ›</a></h3>' +
+      '<dl>' +
+      '<dt>주소</dt><dd>' + esc(b.address) + '</dd>' +
+      '<dt>전화</dt><dd><a href="' + telHref(b.phone) + '">' + esc(b.phone) + '</a></dd>' +
+      '<dt>영업</dt><dd>' + (b.hours || []).map(esc).join('<br>') + '</dd>' +
+      '</dl>' +
+      '<div class="actions">' +
+      '<a class="btn btn-outline" href="' + esc(l.map) + '" target="_blank" rel="noopener">지도 보기</a>' +
+      '<a class="btn btn-outline" href="' + esc(l.route) + '" target="_blank" rel="noopener">길찾기</a>' +
+      '<a class="btn btn-outline" href="' + telHref(b.phone) + '">전화하기</a>' +
+      '<a class="btn btn-primary" href="/reserve/?branch=' + encodeURIComponent(b.slug) + '">상담 예약</a>' +
+      '</div></article>';
+  }
+
+  function showError(el, err) {
+    if (!el) return;
+    el.innerHTML = '<p class="notice-error">정보를 불러오지 못했습니다. 잠시 후 다시 열어 주세요. 계속 안 되면 전화로 문의해 주세요.</p>';
+    console.error(err);
+  }
+
+  window.Store = { TYPES, ASK, isNum, won, round10k, esc, telHref, loadData, devicePrice, monthlyInstallment, fmtDate, mapLinks, fillStore, branchCard, showError };
+
+  document.addEventListener('DOMContentLoaded', () => {
+    // 지금 보는 메뉴 표시
+    const path = location.pathname.replace(/index\.html$/, '');
+    document.querySelectorAll('.nav a').forEach((a) => {
+      if (a.getAttribute('href') === path) a.setAttribute('aria-current', 'page');
+    });
+    const y = document.querySelector('[data-year]');
+    if (y) y.textContent = new Date().getFullYear();
+    loadData().then(fillStore).catch((e) => console.error(e));
+  });
+})();

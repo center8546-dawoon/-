@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>상담 예약 | 휴대폰성지 초곡점</title>
+<meta name="description" content="휴대폰성지 초곡점 상담 예약. 연락처를 남기시면 매장에서 먼저 연락드립니다.">
+<link rel="canonical" href="https://www.example.com/reserve/">
+<meta name="theme-color" content="#E3262D">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="휴대폰성지 초곡점">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="상담 예약 | 휴대폰성지 초곡점">
+<meta property="og:description" content="휴대폰성지 초곡점 상담 예약. 연락처를 남기시면 매장에서 먼저 연락드립니다.">
+<meta property="og:url" content="https://www.example.com/reserve/">
+<meta property="og:image" content="https://www.example.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<!-- 네이버 서치어드바이저·구글 서치콘솔 인증 메타태그는 여기에 붙여 넣기 (index.html만) -->
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/css/components.css">
+<link rel="stylesheet" href="/css/pages.css">
+
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="site-header">
+  <div class="container header-row">
+    <a class="logo" href="/" aria-label="휴대폰성지 초곡점 처음으로"><img src="/assets/logo.svg" alt="" width="30" height="30"><span data-store="name">휴대폰성지 초곡점</span></a>
+    <nav class="nav header-nav-desktop" aria-label="주 메뉴"><a href="/#price">시세표</a><a href="/#branches">지점 안내</a><a href="/reserve/">상담 예약</a><a href="/faq/">자주 묻는 질문</a></nav>
+    <a class="btn btn-primary header-cta" href="/reserve/">상담 예약</a>
+  </div>
+  <div class="nav-row"><div class="container"><nav class="nav" aria-label="주 메뉴(모바일)"><a href="/#price">시세표</a><a href="/#branches">지점 안내</a><a href="/reserve/">상담 예약</a><a href="/faq/">자주 묻는 질문</a></nav></div></div>
+</header>
+<main id="main">
+  <section class="page-hero">
+    <div class="container">
+      <p class="breadcrumb"><a href="/">처음</a> › 상담 예약</p>
+      <h1>상담 예약</h1>
+      <p>방문할 지점과 연락처만 남겨 주시면 매장에서 먼저 연락드려요.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container reserve-wrap">
+      <ol class="steps" aria-label="예약 순서">
+        <li aria-current="step">지점 고르기</li>
+        <li>연락처 입력</li>
+        <li>예약 완료</li>
+      </ol>
+
+      <form id="reserve-form" name="reserve" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/reserve/" novalidate>
+        <input type="hidden" name="form-name" value="reserve">
+        <input type="hidden" name="conditions" value="">
+        <p class="hp"><label>비워 두세요 <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+
+        <div class="step-panel" data-step="1">
+          <h2>1. 방문할 지점을 골라 주세요</h2>
+          <div class="cond-box" id="cond-box" hidden><strong>상담받을 조건</strong><span id="cond-text"></span></div>
+          <fieldset class="field"><legend class="sr-only">지점</legend>
+            <div class="branch-pick" id="branch-pick"><p class="loading">지점 불러오는 중…</p></div>
+          </fieldset>
+          <p class="form-error" id="err1" role="alert"></p>
+          <button type="button" class="btn btn-primary btn-block" id="to-step2">다음</button>
+        </div>
+
+        <div class="step-panel" data-step="2" hidden>
+          <h2>2. 연락받을 정보를 적어 주세요</h2>
+          <div class="field"><label class="lbl" for="f-name">이름</label>
+            <input class="input" id="f-name" name="name" autocomplete="name" required maxlength="20"></div>
+          <div class="field"><label class="lbl" for="f-phone">휴대폰 번호</label>
+            <input class="input" id="f-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="010-1234-5678" required></div>
+          <div class="field"><label class="lbl" for="f-time">방문 희망 날짜·시간 (선택)</label>
+            <input class="input" id="f-time" name="visit" placeholder="예: 토요일 오후 3시"></div>
+          <div class="field"><label class="lbl" for="f-memo">궁금한 점 (선택)</label>
+            <textarea class="input" id="f-memo" name="memo" maxlength="500" placeholder="예: 지금 쓰는 요금제를 유지하고 싶어요"></textarea></div>
+          <label class="agree"><input type="checkbox" name="agree" value="동의함" required>
+            <span><strong>[필수]</strong> 개인정보 수집·이용에 동의합니다.</span></label>
+          <p class="agree-detail">수집 항목: 이름, 휴대폰 번호, 방문 희망 일시, 문의 내용 · 목적: 상담 예약 안내 연락 · 보관: 상담 완료 후 6개월 이내 파기 · 동의하지 않으실 수 있으나, 이 경우 온라인 예약은 할 수 없고 전화로 예약하실 수 있습니다. <a href="/privacy/">개인정보처리방침 보기</a></p>
+          <p class="form-error" id="err2" role="alert"></p>
+          <div class="step-actions">
+            <button type="button" class="btn btn-outline" id="back-step1">이전</button>
+            <button type="submit" class="btn btn-primary">예약 신청하기</button>
+          </div>
+        </div>
+      </form>
+
+      <div class="step-panel" data-step="3" hidden>
+        <div class="done-box">
+          <div class="check" aria-hidden="true">✓</div>
+          <h2>예약 신청이 접수됐어요</h2>
+          <p><strong id="done-name"></strong>님, <strong id="done-branch"></strong>에서 영업시간 안에 남겨 주신 번호로 연락드릴게요.</p>
+          <p class="muted">급하시면 아래 전화·카톡 상담 단추를 눌러 주세요.</p>
+          <a class="btn btn-outline" href="/">처음으로</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h3 data-store="name">휴대폰성지 초곡점</h3>
+        <p><span data-store="region"></span> 휴대폰 판매점 · SKT · KT · LG U+</p>
+        <p data-store="biz"></p>
+      </div>
+      <div>
+        <h3>지점</h3>
+        <ul data-store="footer-branches"></ul>
+      </div>
+      <div>
+        <h3>바로가기</h3>
+        <div class="footer-links">
+          <a href="/#price">시세표</a><a href="/reserve/">상담 예약</a><a href="/faq/">자주 묻는 질문</a>
+          <a href="/privacy/"><strong>개인정보처리방침</strong></a><a href="/terms/">이용약관</a>
+          <a data-href="kakao" href="#" target="_blank" rel="noopener">카카오톡 채널</a>
+          <a data-href="booking" href="#" target="_blank" rel="noopener">네이버 예약</a>
+        </div>
+      </div>
+    </div>
+    <p class="footer-legal">이 사이트의 가격·지원금은 매장이 등록한 정보이며 통신사 정책에 따라 바뀔 수 있습니다. 정확한 조건은 상담 시 다시 안내해 드립니다.<br>© <span data-year></span> <span data-store="name">휴대폰성지 초곡점</span></p>
+  </div>
+</footer>
+<nav class="sticky-bar" aria-label="빠른 상담">
+  <div class="sticky-inner">
+    <a class="sb-call" data-href="tel" href="tel:"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>전화</a>
+    <a class="sb-kakao" data-href="kakao" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.5 3 2 6.5 2 10.8c0 2.8 1.9 5.2 4.7 6.6l-1 3.6c-.1.3.3.6.6.4l4.2-2.8c.5.1 1 .1 1.5.1 5.5 0 10-3.5 10-7.9S17.5 3 12 3z"/></svg>카톡 상담</a>
+    <a class="sb-reserve" href="/reserve/"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 2v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2h-2v2H9V2zm-2 8h14v10H5z"/></svg>상담 예약</a>
+  </div>
+</nav>
+<script src="/js/common.js" defer></script>
+<script src="/js/reserve.js" defer></script>
+</body>
+</html>
