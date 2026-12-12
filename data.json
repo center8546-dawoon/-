@@ -49,7 +49,7 @@
       "id": "fold8-ultra", "name": "갤럭시 Z 폴드8 울트라", "image": "", "featured": false,
       "releasePrice": 2577300,
       "prices": {
-        "skt": { "mnp": { "common": 600000, "extra": null }, "change": { "common": 600000, "extra": null } },
+        "skt": { "mnp": { "common": 600000, "extra": 720000 }, "change": { "common": 600000, "extra": 600000 } },
         "kt":  { "mnp": { "common": 600000, "extra": 520000 }, "change": { "common": 600000, "extra": 510000 } },
         "lgu": { "mnp": { "common": 700000, "extra": 660000 }, "change": { "common": 700000, "extra": 630000 } }
       }
@@ -85,9 +85,9 @@
       "id": "iphone17", "name": "아이폰 17", "image": "", "featured": false,
       "releasePrice": 1452000,
       "prices": {
-        "skt": { "mnp": { "common": 450000, "extra": 0 }, "change": { "common": 450000, "extra": 0 } },
-        "kt":  { "mnp": { "common": 500000, "extra": null }, "change": { "common": 450000, "extra": null } },
-        "lgu": { "mnp": { "common": 550000, "extra": null }, "change": { "common": 450000, "extra": null } }
+        "skt": { "mnp": { "common": 450000, "extra": 410000 }, "change": { "common": 450000, "extra": 480000 } },
+        "kt":  { "mnp": { "common": 500000, "extra": 630000 }, "change": { "common": 450000, "extra": 570000 } },
+        "lgu": { "mnp": { "common": 550000, "extra": 570000 }, "change": { "common": 450000, "extra": 320000 } }
       }
     },
     {
