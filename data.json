@@ -37,33 +37,6 @@
 
   "phones": [
     {
-      "id": "fold8-wide", "name": "갤럭시 Z 폴드8 와이드", "image": "", "featured": true,
-      "releasePrice": 2278100,
-      "prices": {
-        "skt": { "mnp": { "common": 600000, "extra": 580000 }, "change": { "common": 600000, "extra": 740000 } },
-        "kt":  { "mnp": { "common": 600000, "extra": 650000 }, "change": { "common": 600000, "extra": 570000 } },
-        "lgu": { "mnp": { "common": 600000, "extra": 730000 }, "change": { "common": 600000, "extra": 810000 } }
-      }
-    },
-    {
-      "id": "fold8-ultra", "name": "갤럭시 Z 폴드8 울트라", "image": "", "featured": false,
-      "releasePrice": 2577300,
-      "prices": {
-        "skt": { "mnp": { "common": 600000, "extra": 720000 }, "change": { "common": 600000, "extra": 600000 } },
-        "kt":  { "mnp": { "common": 600000, "extra": 520000 }, "change": { "common": 600000, "extra": 510000 } },
-        "lgu": { "mnp": { "common": 700000, "extra": 660000 }, "change": { "common": 700000, "extra": 630000 } }
-      }
-    },
-    {
-      "id": "flip8", "name": "갤럭시 Z 플립8", "image": "", "featured": false,
-      "releasePrice": 1683000,
-      "prices": {
-        "skt": { "mnp": { "common": 500000, "extra": 720000 }, "change": { "common": 500000, "extra": 600000 } },
-        "kt":  { "mnp": { "common": 600000, "extra": 520000 }, "change": { "common": 600000, "extra": 510000 } },
-        "lgu": { "mnp": { "common": 700000, "extra": 660000 }, "change": { "common": 700000, "extra": 630000 } }
-      }
-    },
-    {
       "id": "s26", "name": "갤럭시 S26", "image": "", "featured": true,
       "releasePrice": 1403600,
       "prices": {
@@ -79,6 +52,33 @@
         "skt": { "mnp": { "common": 600000, "extra": 640000 }, "change": { "common": 600000, "extra": 560000 } },
         "kt":  { "mnp": { "common": 600000, "extra": 640000 }, "change": { "common": 600000, "extra": 450000 } },
         "lgu": { "mnp": { "common": 600000, "extra": 870000 }, "change": { "common": 600000, "extra": 600000 } }
+      }
+    },
+    {
+      "id": "flip8", "name": "갤럭시 Z 플립8", "image": "", "featured": false,
+      "releasePrice": 1683000,
+      "prices": {
+        "skt": { "mnp": { "common": 500000, "extra": 720000 }, "change": { "common": 500000, "extra": 600000 } },
+        "kt":  { "mnp": { "common": 600000, "extra": 520000 }, "change": { "common": 600000, "extra": 510000 } },
+        "lgu": { "mnp": { "common": 700000, "extra": 660000 }, "change": { "common": 700000, "extra": 630000 } }
+      }
+    },
+    {
+      "id": "fold8-wide", "name": "갤럭시 Z 폴드8 와이드", "image": "", "featured": true,
+      "releasePrice": 2278100,
+      "prices": {
+        "skt": { "mnp": { "common": 600000, "extra": 580000 }, "change": { "common": 600000, "extra": 740000 } },
+        "kt":  { "mnp": { "common": 600000, "extra": 650000 }, "change": { "common": 600000, "extra": 570000 } },
+        "lgu": { "mnp": { "common": 600000, "extra": 730000 }, "change": { "common": 600000, "extra": 810000 } }
+      }
+    },
+    {
+      "id": "fold8-ultra", "name": "갤럭시 Z 폴드8 울트라", "image": "", "featured": false,
+      "releasePrice": 2577300,
+      "prices": {
+        "skt": { "mnp": { "common": 600000, "extra": 720000 }, "change": { "common": 600000, "extra": 600000 } },
+        "kt":  { "mnp": { "common": 600000, "extra": 520000 }, "change": { "common": 600000, "extra": 510000 } },
+        "lgu": { "mnp": { "common": 700000, "extra": 660000 }, "change": { "common": 700000, "extra": 630000 } }
       }
     },
     {
