@@ -1,8 +1,11 @@
 /* ===== 기본 설정 : 색·글꼴은 여기 변수만 바꾸면 전체에 반영 ===== */
 :root {
-  --brand: #E3262D;          /* 대표 색 */
-  --brand-dark: #B81B21;
-  --brand-soft: #FDECEC;
+  --brand: #1B3A8C;          /* 대표 색 (남색) */
+  --brand-dark: #12296A;
+  --brand-soft: #EAF0FB;
+  --accent: #0E9F9A;          /* 강조 색 (청록) */
+  --accent-dark: #0B7F7B;
+  --neg: #E5484D;             /* 마이너스(지원) 금액 */
   --ink: #16181D;
   --ink-2: #4A4F5A;
   --ink-3: #80858F;
@@ -111,7 +114,7 @@ p { margin: 0 0 1em; }
 }
 .sb-call { background: var(--bg-2); }
 .sb-kakao { background: #FEE500; color: #191919; }
-.sb-reserve { background: var(--brand); color: #fff; }
+.sb-reserve { background: var(--accent); color: #fff; }
 .sticky-bar svg { width: 18px; height: 18px; flex: none; }
 
 /* 로딩 / 오류 */

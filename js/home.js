@@ -79,14 +79,29 @@
     play();
   }
 
-  /* ----- 시세표 ----- */
+  /* ----- 시세표: 기종 × 통신사 × 가입유형 한 표 (단위 만원) ----- */
+  function brandOf(p) { return p.brand || (/아이폰|iPhone/i.test(p.name) ? '아이폰' : '갤럭시'); }
+  function shortName(p) { return p.shortName || p.name.replace(/^갤럭시\s*/, ''); }
+
   function initBoard(data) {
     const tabs = $('#carrier-tabs');
     const board = $('#board');
-    let current = data.carriers[0].id;
-    tabs.innerHTML = data.carriers.map((c) =>
+    let current = 'all';
+    const choices = [{ id: 'all', name: '전체' }].concat(data.carriers);
+    tabs.innerHTML = choices.map((c) =>
       '<button type="button" role="tab" id="tab-' + c.id + '" aria-controls="board" data-c="' + c.id + '">' + S.esc(c.name) + '</button>'
     ).join('');
+
+    function cell(p, cid, tid) {
+      const attrs = ' data-open="' + S.esc(p.id) + '" data-c="' + cid + '" data-type="' + tid + '"';
+      const has = p.prices && p.prices[cid] && Object.keys(p.prices[cid]).length;
+      if (!has) return '<td class="v na"' + '>–</td>';
+      const d = S.devicePrice(p, cid, tid, 'support');
+      if (!d) return '<td class="v ask"' + attrs + ' title="매장 문의"><button type="button">문의</button></td>';
+      const man = Math.round(d.raw / 10000);
+      return '<td class="v' + (man < 0 ? ' neg' : '') + '"' + attrs + '><button type="button" aria-label="' +
+        S.esc(p.name) + ' 기기값 ' + man + '만원">' + man + '</button></td>';
+    }
 
     function render() {
       [...tabs.children].forEach((b) => {
@@ -95,35 +110,50 @@
         b.tabIndex = on ? 0 : -1;
       });
       board.setAttribute('aria-labelledby', 'tab-' + current);
-      const head = '<div class="board-head" aria-hidden="true"><div class="h-name">기종</div>' +
-        S.TYPES.map((t) => '<div>' + t.name + '</div>').join('') + '</div>';
-      // 이 통신사 칸에 정보가 하나도 없는 기종(그 통신사에서 안 파는 기종)은 숨김
-      const list = data.phones.filter((p) => p.prices && p.prices[current] && Object.keys(p.prices[current]).length);
-      const rows = list.map((p) =>
-        '<div class="board-row" data-open="' + S.esc(p.id) + '">' +
-        '<button type="button" class="name" data-open="' + S.esc(p.id) + '"><span>' + S.esc(p.name) +
-        '<small>출고가 ' + (S.isNum(p.releasePrice) ? S.won(p.releasePrice) : S.ASK) + '</small></span><span class="more">계산 ›</span></button>' +
-        S.TYPES.map((t) => {
-          const d = S.devicePrice(p, current, t.id, 'support');
-          if (d) return '<div class="cell" data-open="' + S.esc(p.id) + '" data-type="' + t.id + '"><span class="lbl">' + t.name + '</span>' + S.won(S.round10k(d.device)) + '</div>';
-          const raw = p.prices[current][t.id];
-          const common = raw && S.isNum(raw.common) ? '<span class="sub">공통 ' + S.won(raw.common) + '</span>' : '';
-          return '<div class="cell ask" data-open="' + S.esc(p.id) + '" data-type="' + t.id + '"><span class="lbl">' + t.name + '</span>' + S.ASK + common + '</div>';
-        }).join('') +
-        '</div>'
-      ).join('');
-      board.innerHTML = head + (rows || '<p class="loading">이 통신사에 등록된 기종이 없습니다.</p>');
+      const carriers = current === 'all' ? data.carriers : data.carriers.filter((c) => c.id === current);
+      const types = current === 'all' ? S.TYPES.filter((t) => t.id !== 'new') : S.TYPES;
+      const phones = data.phones.filter((p) => carriers.some((c) => p.prices && p.prices[c.id] && Object.keys(p.prices[c.id]).length));
+      const cols = carriers.length * types.length + 1;
+
+      let html = '<table class="ptable ' + (current === 'all' ? 'mode-all' : 'mode-one') + '">' +
+        '<caption class="sr-only">기종별 기기값 시세표 (단위 만원)</caption><thead><tr>' +
+        '<th rowspan="2" scope="col" class="pt-model">모델 · 출고가</th>' +
+        carriers.map((c) => '<th colspan="' + types.length + '" scope="colgroup" class="pt-carrier c-' + c.id + '">' + S.esc(c.name) +
+          (c.planLabel ? '<small>' + S.esc(c.planLabel) + '</small>' : '') + '</th>').join('') +
+        '</tr><tr>' +
+        carriers.map((c) => types.map((t) => '<th scope="col" class="pt-type c-' + c.id + '">' + t.name.replace(/^(..)(..)$/, '$1<br>$2') + '</th>').join('')).join('') +
+        '</tr></thead><tbody>';
+
+      const groups = [];
+      phones.forEach((p) => {
+        const b = brandOf(p);
+        let g = groups.find((x) => x.name === b);
+        if (!g) { g = { name: b, items: [] }; groups.push(g); }
+        g.items.push(p);
+      });
+      groups.forEach((g) => {
+        html += '<tr class="pt-grp"><th colspan="' + cols + '" scope="rowgroup">' + S.esc(g.name) + '</th></tr>';
+        g.items.forEach((p) => {
+          html += '<tr><th scope="row" class="pt-model"><button type="button" data-open="' + S.esc(p.id) + '"' +
+            (current !== 'all' ? ' data-c="' + current + '"' : '') + '>' +
+            '<b>' + S.esc(shortName(p)) + '</b>' + (p.featured ? '<i class="tag">추천</i>' : '') +
+            '<small>' + (S.isNum(p.releasePrice) ? p.releasePrice.toLocaleString('ko-KR') : S.ASK) + '</small></button></th>' +
+            carriers.map((c) => types.map((t) => cell(p, c.id, t.id)).join('')).join('') + '</tr>';
+        });
+      });
+      html += '</tbody></table>';
+      board.innerHTML = phones.length ? html : '<p class="loading">등록된 기종이 없습니다.</p>';
     }
     tabs.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { current = b.dataset.c; render(); } });
     tabs.addEventListener('keydown', (e) => {
       if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-      const ids = data.carriers.map((c) => c.id);
+      const ids = choices.map((c) => c.id);
       current = ids[(ids.indexOf(current) + (e.key === 'ArrowRight' ? 1 : -1) + ids.length) % ids.length];
       render();
       tabs.querySelector('[data-c="' + current + '"]').focus();
     });
     render();
-    return () => current;
+    return () => (current === 'all' ? null : current);
   }
 
   /* ----- 공식 확인 링크 ----- */
@@ -188,8 +218,8 @@
         if (!el) return;
         const p = data.phones.find((x) => x.id === el.dataset.open);
         if (!p) return;
-        const inBoard = el.closest('#board');
-        window.Detail.open(data, p, inBoard ? getCarrier() : null, el.dataset.type || 'mnp');
+        const carrier = el.dataset.c || (el.closest("#board") ? getCarrier() : null);
+        window.Detail.open(data, p, carrier, el.dataset.type || "mnp");
       });
     }).catch((err) => {
       S.showError($('#board'), err);

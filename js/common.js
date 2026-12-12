@@ -40,6 +40,7 @@
       release: phone.releasePrice,
       common: common,
       extra: extra,
+      raw: phone.releasePrice - common - extra,
       device: Math.max(0, phone.releasePrice - common - extra)
     };
   }

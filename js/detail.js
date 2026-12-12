@@ -102,6 +102,7 @@
     html += row('공통지원금', isSel ? '해당 없음' : '−' + S.won(d.common), isSel ? '' : 'minus');
     html += row('추가지원금', '−' + S.won(d.extra), 'minus');
     html += row('기기값 (실구매가)', S.won(S.round10k(d.device)), 'sum');
+    if (d.raw < 0) html += row('추가 지원 (기기값 0원 + 지원)', S.won(S.round10k(-d.raw)), 'minus');
 
     const inst = S.monthlyInstallment(d.device, months, rate);
     html += row('월 할부금 (' + months + '개월' + (rate ? ', 연 ' + rate + '%' : '') + ')', S.won(inst));

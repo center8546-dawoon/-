@@ -30,9 +30,9 @@
   },
 
   "carriers": [
-    { "id": "skt", "name": "SKT" },
-    { "id": "kt", "name": "KT" },
-    { "id": "lgu", "name": "LG U+" }
+    { "id": "skt", "name": "SKT", "planLabel": "베스트109" },
+    { "id": "kt", "name": "KT", "planLabel": "초이스120·110" },
+    { "id": "lgu", "name": "LG U+", "planLabel": "플러스플랜115" }
   ],
 
   "phones": [
