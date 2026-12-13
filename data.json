@@ -39,7 +39,7 @@
 
   "phones": [
     {
-      "id": "s26", "name": "갤럭시 S26", "image": "/assets/phones/s26.svg", "featured": true,
+      "id": "s26", "name": "갤럭시 S26", "image": "", "featured": true,
       "releasePrice": 1403600,
       "prices": {
         "skt": { "mnp": { "common": 750000, "extra": 640000 }, "change": { "common": 750000, "extra": 560000 } },
@@ -48,7 +48,7 @@
       }
     },
     {
-      "id": "s26-ultra", "name": "갤럭시 S26 울트라", "image": "/assets/phones/s26-ultra.svg", "featured": false,
+      "id": "s26-ultra", "name": "갤럭시 S26 울트라", "image": "", "featured": false,
       "releasePrice": 1797400,
       "prices": {
         "skt": { "mnp": { "common": 600000, "extra": 640000 }, "change": { "common": 600000, "extra": 560000 } },
@@ -57,7 +57,7 @@
       }
     },
     {
-      "id": "flip8", "name": "갤럭시 Z 플립8", "image": "/assets/phones/flip8.svg", "featured": false,
+      "id": "flip8", "name": "갤럭시 Z 플립8", "image": "", "featured": false,
       "releasePrice": 1683000,
       "prices": {
         "skt": { "mnp": { "common": 500000, "extra": 720000 }, "change": { "common": 500000, "extra": 600000 } },
@@ -66,7 +66,7 @@
       }
     },
     {
-      "id": "fold8-wide", "name": "갤럭시 Z 폴드8 와이드", "image": "/assets/phones/fold8-wide.svg", "featured": true,
+      "id": "fold8-wide", "name": "갤럭시 Z 폴드8 와이드", "image": "", "featured": true,
       "releasePrice": 2278100,
       "prices": {
         "skt": { "mnp": { "common": 600000, "extra": 580000 }, "change": { "common": 600000, "extra": 740000 } },
@@ -75,7 +75,7 @@
       }
     },
     {
-      "id": "fold8-ultra", "name": "갤럭시 Z 폴드8 울트라", "image": "/assets/phones/fold8-ultra.svg", "featured": false,
+      "id": "fold8-ultra", "name": "갤럭시 Z 폴드8 울트라", "image": "", "featured": false,
       "releasePrice": 2577300,
       "prices": {
         "skt": { "mnp": { "common": 600000, "extra": 720000 }, "change": { "common": 600000, "extra": 600000 } },
@@ -84,7 +84,7 @@
       }
     },
     {
-      "id": "iphone17", "name": "아이폰 17", "image": "/assets/phones/iphone17.svg", "featured": false,
+      "id": "iphone17", "name": "아이폰 17", "image": "", "featured": false,
       "releasePrice": 1452000,
       "prices": {
         "skt": { "mnp": { "common": 450000, "extra": 410000 }, "change": { "common": 450000, "extra": 480000 } },
@@ -93,7 +93,7 @@
       }
     },
     {
-      "id": "iphone18pro", "name": "아이폰 18 Pro", "image": "/assets/phones/iphone18pro.svg", "featured": true,
+      "id": "iphone18pro", "name": "아이폰 18 Pro", "image": "", "featured": true,
       "releasePrice": 1991000,
       "prices": {
         "skt": { "mnp": { "common": 450000, "extra": 580000 }, "change": { "common": 450000, "extra": 450000 } },
