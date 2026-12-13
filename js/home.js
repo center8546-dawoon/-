@@ -181,7 +181,7 @@
         '<p class="bcard-carrier">' + S.esc(x.label || '') + '</p>' +
         '<p class="bcard-plan"><span>' + S.esc(x.speed || '') + '</span><span class="plus">+</span><span>' + S.esc(x.tv || '') + '</span></p>' +
         '<p class="bcard-price"><small>월</small> ' + (S.isNum(x.price) ? '<b>' + x.price.toLocaleString('ko-KR') + '</b>원' : S.ASK) + '</p>' +
-        '<p class="bcard-benefit"><span>결합 혜택</span><b>' + S.esc(x.benefit || '매장 문의') + '</b></p>' +
+        '<p class="bcard-benefit"><span>지원금</span><b>' + S.esc(x.benefit || '매장 문의') + '</b></p>' +
       '</article>').join('');
     box.hidden = false;
   }

@@ -115,8 +115,8 @@
     { "text": "할부로 개통하면 할부 이자 연 {rate}%가 따로 붙어요." }
   ],
   "bundles": {
-    "eyebrow": "INTERNET · TV",
-    "title": "휴대폰이랑 인터넷·TV, 한 번에 바꾸면 더 아껴요",
+    "eyebrow": "인터넷+TV",
+    "title": "휴대폰이랑 인터넷·TV 한 번에 바꾸면 더 아껴요",
     "lead": "통신사를 하나로 모으면 결합 할인에 추가 혜택까지 챙길 수 있어요. 지금 쓰는 요금을 알려 주시면 얼마나 줄어드는지 바로 계산해 드려요.",
     "items": [
       { "carrier": "skt", "label": "SK브로드밴드", "speed": "인터넷 1G", "tv": "TV ALL", "price": 46200, "benefit": "매장 문의" },
