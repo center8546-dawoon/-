@@ -1,0 +1,9 @@
+# Cloudflare Pages 헤더 설정 (netlify.toml의 headers와 같은 역할)
+# 가격 파일은 늘 새로 받게 (가격 바꾸면 바로 반영)
+/data.json
+  Cache-Control: no-cache
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: SAMEORIGIN
