@@ -2,6 +2,35 @@
 (function () {
   'use strict';
 
+  /* 스크롤 위치 고정 방지
+     - 새로고침하거나 다시 들어왔을 때 예전 위치(맨 아래 등)로 내려가지 않고 맨 위에서 시작
+     - 주소 끝에 #branches 같은 표시가 남아 있으면 그 칸으로 한 번만 이동하고 표시는 지움
+       (그래야 새로고침·공유 때 자동으로 아래로 내려가지 않음)
+     - 같은 페이지 안의 메뉴(#가격표, #지점 안내)는 주소를 바꾸지 않고 부드럽게 이동 */
+  try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch (e) {}
+  function clearHash() {
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+  }
+  window.addEventListener('load', () => {
+    if (location.hash) {
+      const el = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      if (el) el.scrollIntoView();
+      clearHash();
+    } else {
+      window.scrollTo(0, 0);
+    }
+  });
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest && e.target.closest('a[href*="#"]');
+    if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    const url = new URL(a.href, location.href);
+    if (url.origin !== location.origin || url.pathname !== location.pathname || !url.hash) return;
+    const el = document.getElementById(decodeURIComponent(url.hash.slice(1)));
+    if (!el) return;
+    e.preventDefault();
+    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
   const TYPES = [
     { id: 'mnp', name: '번호이동' },
     { id: 'change', name: '기기변경' },
