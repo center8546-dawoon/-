@@ -12,13 +12,14 @@
     try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
   }
   window.addEventListener('load', () => {
-    if (location.hash) {
-      const el = document.getElementById(decodeURIComponent(location.hash.slice(1)));
-      if (el) el.scrollIntoView();
-      clearHash();
-    } else {
-      window.scrollTo(0, 0);
-    }
+    // 우리 사이트 안의 다른 페이지에서 메뉴를 눌러 온 경우에만 해당 칸으로 이동.
+    // 주소창 자동완성·즐겨찾기·외부 링크로 '#…'가 붙어 들어온 경우는 맨 위에서 시작.
+    let fromOurSite = false;
+    try { fromOurSite = !!document.referrer && new URL(document.referrer).origin === location.origin; } catch (e) {}
+    const el = location.hash && fromOurSite ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
+    if (location.hash) clearHash();
+    if (el) el.scrollIntoView();
+    else window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
   });
   document.addEventListener('click', (e) => {
     const a = e.target.closest && e.target.closest('a[href*="#"]');
