@@ -313,3 +313,6 @@ textarea.input { min-height: 90px; resize: vertical; }
 .precon-link { gap: 6px; }
 .precon-mark { width: 40px; height: 40px; border-radius: 6px; background: #fff; flex: 0 0 auto; margin: -2px 2px -2px -4px; }
 .precon-link.small .precon-mark { width: 28px; height: 28px; }
+
+/* 추천 슬라이드 사진: 모서리에 닿아 잘려 보이지 않게 여백 */
+.slide-media img { box-sizing: border-box; padding: 8px; }
