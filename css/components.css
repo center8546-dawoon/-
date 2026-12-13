@@ -304,3 +304,9 @@ textarea.input { min-height: 90px; resize: vertical; }
 .precon-check { display: inline-grid; place-items: center; width: 16px; height: 16px; border-radius: 50%; background: var(--ok); color: #fff; font-size: .7rem; }
 .precon-id { font-weight: 500; color: #3C7A57; }
 .precon-link.small { margin-top: 6px; padding: 3px 8px; font-size: .76rem; }
+
+/* 시세표 기종 작은 사진 */
+.ptable tbody .pt-model button { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.ptable tbody .pt-model .pt-name { min-width: 0; }
+.ptable tbody .pt-model .pt-thumb { flex: 0 0 auto; width: 30px; height: 40px; object-fit: contain; }
+@media (min-width: 720px) { .ptable tbody .pt-model .pt-thumb { width: 36px; height: 48px; } }

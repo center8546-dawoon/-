@@ -137,8 +137,9 @@
         g.items.forEach((p) => {
           html += '<tr><th scope="row" class="pt-model"><button type="button" data-open="' + S.esc(p.id) + '"' +
             (current !== 'all' ? ' data-c="' + current + '"' : '') + '>' +
-            '<b>' + S.esc(shortName(p)) + '</b>' + (p.featured ? '<i class="tag">추천</i>' : '') +
-            '<small>' + (S.isNum(p.releasePrice) ? p.releasePrice.toLocaleString('ko-KR') : S.ASK) + '</small></button></th>' +
+            '<span class="pt-name"><b>' + S.esc(shortName(p)) + '</b>' + (p.featured ? '<i class="tag">추천</i>' : '') +
+            '<small>' + (S.isNum(p.releasePrice) ? p.releasePrice.toLocaleString('ko-KR') : S.ASK) + '</small></span>' +
+            (p.image ? '<img class="pt-thumb" src="' + S.esc(p.image) + '" alt="" loading="lazy" width="30" height="40">' : '') + '</button></th>' +
             carriers.map((c) => types.map((t, i) => cell(p, c.id, t.id, i === 0)).join('')).join('') + '</tr>';
         });
       });
