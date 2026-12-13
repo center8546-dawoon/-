@@ -129,6 +129,7 @@
   function preconLink(b, cls) {
     if (!b.precon) return '';
     return '<a class="' + (cls || 'precon-link') + '" href="' + esc(preconUrl(b.precon)) + '" target="_blank" rel="noopener" title="방송통신위원회·KAIT 사전승낙서 확인">' +
+      (b.preconMark ? '<img class="precon-mark" src="https://ictmarket.or.kr:8443/getCertIcon.do?cert_icon=' + encodeURIComponent(b.preconMark) + '" alt="사전승낙 인증마크" width="40" height="40" loading="lazy">' : '') +
       '<span class="precon-check" aria-hidden="true">✓</span> 사전승낙서 확인 <span class="precon-id">(' + esc(b.precon) + ')</span> <span aria-hidden="true">↗</span></a>';
   }
 
