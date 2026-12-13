@@ -325,10 +325,8 @@ textarea.input { min-height: 90px; resize: vertical; }
 .bundle-cards { display: grid; gap: 12px; grid-template-columns: 1fr; }
 @media (min-width: 720px) { .bundle-cards { grid-template-columns: repeat(3, 1fr); } }
 .bcard { position: relative; padding: 16px 16px 14px; border-radius: 16px; background: #fff; border: 1px solid var(--line); box-shadow: 0 4px 14px rgba(22,24,29,.05); overflow: hidden; }
-.bcard::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 5px; }
-.bcard-skt::before { background: #E2531F; } .bcard-kt::before { background: #1D2026; } .bcard-lgu::before { background: #C2127A; }
-.bcard-carrier { margin: 0 0 6px; font-size: .78rem; font-weight: 800; letter-spacing: .02em; }
-.bcard-skt .bcard-carrier { color: #E2531F; } .bcard-kt .bcard-carrier { color: #1D2026; } .bcard-lgu .bcard-carrier { color: #C2127A; }
+.bcard::before { content: ""; position: absolute; left: 16px; right: 16px; top: 0; height: 3px; border-radius: 0 0 3px 3px; background: var(--brand); opacity: .85; }
+.bcard-carrier { display: inline-block; margin: 2px 0 8px; padding: 2px 8px; border-radius: 999px; background: var(--bg-2); color: var(--ink-2); font-size: .74rem; font-weight: 800; }
 .bcard-plan { margin: 0 0 10px; font-weight: 800; font-size: 1rem; display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
 .bcard-plan .plus { color: var(--ink-2); font-weight: 600; }
 .bcard-price { margin: 0 0 12px; font-size: .9rem; color: var(--ink-2); }
