@@ -321,7 +321,7 @@ textarea.input { min-height: 90px; resize: vertical; }
 .bundle { margin-top: 40px; padding: 22px 18px; border-radius: 20px; background: linear-gradient(180deg, #FFF7F6 0%, #FFFFFF 70%); border: 1px solid #F3D9D6; }
 .bundle-head .eyebrow { display: inline-block; margin-bottom: 6px; }
 .bundle-title { font-size: 1.25rem; font-weight: 900; line-height: 1.35; margin: 0 0 8px; }
-.bundle-lead { margin: 0 0 16px; color: var(--ink-2); font-size: .9rem; line-height: 1.6; }
+.bundle-lead { white-space: pre-line; margin: 0 0 16px; color: var(--ink-2); font-size: .9rem; line-height: 1.6; }
 .bundle-cards { display: grid; gap: 12px; grid-template-columns: 1fr; }
 @media (min-width: 720px) { .bundle-cards { grid-template-columns: repeat(3, 1fr); } }
 .bcard { position: relative; padding: 16px 16px 14px; border-radius: 16px; background: #fff; border: 1px solid var(--line); box-shadow: 0 4px 14px rgba(22,24,29,.05); overflow: hidden; }
