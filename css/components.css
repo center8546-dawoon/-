@@ -317,15 +317,25 @@ textarea.input { min-height: 90px; resize: vertical; }
 /* 추천 슬라이드 사진: 모서리에 닿아 잘려 보이지 않게 여백 */
 .slide-media img { box-sizing: border-box; padding: 8px; }
 
-/* 인터넷 · TV 정찰제 */
-.bundle { margin-top: 36px; }
-.bundle-title { font-size: 1.35rem; font-weight: 900; margin: 0 0 12px; }
-.bundle-banner { margin: 0 0 12px; padding: 16px 14px; border-radius: 16px; background: var(--brand); color: #fff; text-align: center; font-weight: 900; font-size: 1.05rem; }
-.bundle-table thead th { background: #F3F4F6; color: var(--ink-2); }
-.bundle-table td { padding: 14px 10px; background: #fff; }
-.bundle-table td b { font-weight: 800; }
-.bb { display: inline-block; min-width: 30px; margin-right: 8px; padding: 2px 6px; border-radius: 6px; color: #fff; font-size: .72rem; font-weight: 900; text-align: center; vertical-align: 1px; }
-.bb-skt { background: #E2531F; } .bb-kt { background: #1D2026; } .bb-lgu { background: #C2127A; }
-.bb-benefit { color: var(--brand); font-weight: 900; white-space: nowrap; }
-.bundle-note { margin: 4px 0 0; font-size: .82rem; color: var(--ink-2); }
-.bundle-note b { color: var(--ink); }
+/* 인터넷 · TV 결합 안내 */
+.bundle { margin-top: 40px; padding: 22px 18px; border-radius: 20px; background: linear-gradient(180deg, #FFF7F6 0%, #FFFFFF 70%); border: 1px solid #F3D9D6; }
+.bundle-head .eyebrow { display: inline-block; margin-bottom: 6px; }
+.bundle-title { font-size: 1.25rem; font-weight: 900; line-height: 1.35; margin: 0 0 8px; }
+.bundle-lead { margin: 0 0 16px; color: var(--ink-2); font-size: .9rem; line-height: 1.6; }
+.bundle-cards { display: grid; gap: 12px; grid-template-columns: 1fr; }
+@media (min-width: 720px) { .bundle-cards { grid-template-columns: repeat(3, 1fr); } }
+.bcard { position: relative; padding: 16px 16px 14px; border-radius: 16px; background: #fff; border: 1px solid var(--line); box-shadow: 0 4px 14px rgba(22,24,29,.05); overflow: hidden; }
+.bcard::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 5px; }
+.bcard-skt::before { background: #E2531F; } .bcard-kt::before { background: #1D2026; } .bcard-lgu::before { background: #C2127A; }
+.bcard-carrier { margin: 0 0 6px; font-size: .78rem; font-weight: 800; letter-spacing: .02em; }
+.bcard-skt .bcard-carrier { color: #E2531F; } .bcard-kt .bcard-carrier { color: #1D2026; } .bcard-lgu .bcard-carrier { color: #C2127A; }
+.bcard-plan { margin: 0 0 10px; font-weight: 800; font-size: 1rem; display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+.bcard-plan .plus { color: var(--ink-2); font-weight: 600; }
+.bcard-price { margin: 0 0 12px; font-size: .9rem; color: var(--ink-2); }
+.bcard-price b { font-size: 1.45rem; color: var(--ink); font-weight: 900; letter-spacing: -.01em; }
+.bcard-benefit { margin: 0; display: flex; justify-content: space-between; align-items: center; padding: 9px 12px; border-radius: 10px; background: var(--brand-soft); font-size: .82rem; }
+.bcard-benefit span { color: var(--ink-2); font-weight: 700; }
+.bcard-benefit b { color: var(--brand); font-weight: 900; }
+.bundle-foot { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+.bundle-note { margin: 0; flex: 1 1 260px; font-size: .8rem; color: var(--ink-2); line-height: 1.55; }
+.btn-kakao-sm { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; min-height: 42px; padding: 0 16px; border-radius: 999px; background: #FEE500; color: #191919; font-weight: 800; font-size: .88rem; text-decoration: none; }

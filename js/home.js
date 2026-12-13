@@ -170,19 +170,19 @@
     }).join('');
   }
 
-  /* ----- 인터넷 · TV 정찰제 (data.json의 bundles) ----- */
+  /* ----- 인터넷 · TV 결합 안내 (data.json의 bundles) ----- */
   function initBundles(data) {
     const b = data.bundles, box = $('#bundle');
     if (!box || !b || !(b.items || []).length) return;
-    $('#bundle-title').textContent = b.title || '인터넷 · TV';
-    const ban = $('#bundle-banner'); if (b.banner) ban.textContent = b.banner; else ban.hidden = true;
-    $('#bundle-table').insertAdjacentHTML('beforeend',
-      '<thead><tr><th scope="col">상품 (요금제)</th><th scope="col" class="r">월 요금</th><th scope="col" class="c">혜택</th></tr></thead><tbody>' +
-      b.items.map((x) => '<tr><td><span class="bb bb-' + S.esc(x.carrier) + '">' + S.esc(x.badge || '') + '</span><b>' + S.esc(x.name) + '</b></td>' +
-        '<td class="r">월 ' + (S.isNum(x.price) ? S.won(x.price) : S.ASK) + '</td>' +
-        '<td class="c bb-benefit">' + S.esc(x.benefit || '매장 문의') + '</td></tr>').join('') + '</tbody>');
-    const note = $('#bundle-note');
-    if (b.note) note.innerHTML = '<b>⚠ 요금제별 혜택 상이</b> · ' + S.esc(b.note); else note.hidden = true;
+    const set = (id, v) => { const el = $(id); if (v) el.textContent = v; else el.hidden = true; };
+    set('#bundle-eyebrow', b.eyebrow); set('#bundle-title', b.title); set('#bundle-lead', b.lead); set('#bundle-note', b.note);
+    $('#bundle-cards').innerHTML = b.items.map((x) =>
+      '<article class="bcard bcard-' + S.esc(x.carrier) + '">' +
+        '<p class="bcard-carrier">' + S.esc(x.label || '') + '</p>' +
+        '<p class="bcard-plan"><span>' + S.esc(x.speed || '') + '</span><span class="plus">+</span><span>' + S.esc(x.tv || '') + '</span></p>' +
+        '<p class="bcard-price"><small>월</small> ' + (S.isNum(x.price) ? '<b>' + x.price.toLocaleString('ko-KR') + '</b>원' : S.ASK) + '</p>' +
+        '<p class="bcard-benefit"><span>결합 혜택</span><b>' + S.esc(x.benefit || '매장 문의') + '</b></p>' +
+      '</article>').join('');
     box.hidden = false;
   }
 
