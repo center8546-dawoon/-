@@ -88,9 +88,18 @@
     const fb = document.querySelector('[data-store="footer-branches"]');
     if (fb) {
       fb.innerHTML = (s.branches || []).map((b) =>
-        '<li><a href="/' + esc(b.slug) + '/">' + esc(b.name) + '</a> · <a href="' + telHref(b.phone) + '">' + esc(b.phone) + '</a></li>'
+        '<li><a href="/' + esc(b.slug) + '/">' + esc(b.name) + '</a> · <a href="' + telHref(b.phone) + '">' + esc(b.phone) + '</a>' +
+        (b.precon ? '<br>' + preconLink(b, 'precon-link small') : '') + '</li>'
       ).join('');
     }
+  }
+
+  // 사전승낙서: 지점의 precon(사전승낙 번호, PRE로 시작)이 있으면 KAIT 공식 확인 링크를 만듦
+  function preconUrl(id) { return 'https://ictmarket.or.kr:8443/precon/pop_CertIcon.do?PRECON_REQ_ID=' + encodeURIComponent(id) + '&YN=1'; }
+  function preconLink(b, cls) {
+    if (!b.precon) return '';
+    return '<a class="' + (cls || 'precon-link') + '" href="' + esc(preconUrl(b.precon)) + '" target="_blank" rel="noopener" title="방송통신위원회·KAIT 사전승낙서 확인">' +
+      '<span class="precon-check" aria-hidden="true">✓</span> 사전승낙서 확인 <span class="precon-id">(' + esc(b.precon) + ')</span> <span aria-hidden="true">↗</span></a>';
   }
 
   // 매장 사진: data.json 지점의 photo 경로가 있으면 카드 오른쪽(모바일은 아래)에 표시
@@ -114,7 +123,7 @@
       '<a class="btn btn-outline" href="' + esc(l.route) + '" target="_blank" rel="noopener">길찾기</a>' +
       '<a class="btn btn-outline" href="' + telHref(b.phone) + '">전화하기</a>' +
       '<a class="btn btn-primary" href="/reserve/?branch=' + encodeURIComponent(b.slug) + '">상담 예약</a>' +
-      '</div></div>' + m + '</article>';
+      '</div>' + preconLink(b) + '</div>' + m + '</article>';
   }
 
   function showError(el, err) {

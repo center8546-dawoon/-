@@ -297,3 +297,10 @@ textarea.input { min-height: 90px; resize: vertical; }
   .info-table thead th { font-size: .72rem; }
 }
 .info-table .c, .info-table thead th { white-space: nowrap; }
+
+/* 사전승낙서 확인 링크 */
+.precon-link { display: inline-flex; align-items: center; gap: 4px; margin-top: 12px; padding: 6px 10px; border: 1px solid #BFE3CF; background: #EFFAF3; color: #0F6B3A; border-radius: 999px; font-size: .84rem; font-weight: 700; text-decoration: none; }
+.precon-link:hover { background: #E2F5EA; }
+.precon-check { display: inline-grid; place-items: center; width: 16px; height: 16px; border-radius: 50%; background: var(--ok); color: #fff; font-size: .7rem; }
+.precon-id { font-weight: 500; color: #3C7A57; }
+.precon-link.small { margin-top: 6px; padding: 3px 8px; font-size: .76rem; }
