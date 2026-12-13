@@ -316,3 +316,16 @@ textarea.input { min-height: 90px; resize: vertical; }
 
 /* 추천 슬라이드 사진: 모서리에 닿아 잘려 보이지 않게 여백 */
 .slide-media img { box-sizing: border-box; padding: 8px; }
+
+/* 인터넷 · TV 정찰제 */
+.bundle { margin-top: 36px; }
+.bundle-title { font-size: 1.35rem; font-weight: 900; margin: 0 0 12px; }
+.bundle-banner { margin: 0 0 12px; padding: 16px 14px; border-radius: 16px; background: var(--brand); color: #fff; text-align: center; font-weight: 900; font-size: 1.05rem; }
+.bundle-table thead th { background: #F3F4F6; color: var(--ink-2); }
+.bundle-table td { padding: 14px 10px; background: #fff; }
+.bundle-table td b { font-weight: 800; }
+.bb { display: inline-block; min-width: 30px; margin-right: 8px; padding: 2px 6px; border-radius: 6px; color: #fff; font-size: .72rem; font-weight: 900; text-align: center; vertical-align: 1px; }
+.bb-skt { background: #E2531F; } .bb-kt { background: #1D2026; } .bb-lgu { background: #C2127A; }
+.bb-benefit { color: var(--brand); font-weight: 900; white-space: nowrap; }
+.bundle-note { margin: 4px 0 0; font-size: .82rem; color: var(--ink-2); }
+.bundle-note b { color: var(--ink); }
