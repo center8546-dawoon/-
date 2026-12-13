@@ -135,7 +135,6 @@
     ],
     "kt": [
       { "id": "kt-pilsu", "name": "필수팩", "price": 9900, "period": "M+4", "surcharge": 50000 },
-      { "id": "kt-tving-sb", "name": "티빙베이직 + 스타벅스", "price": 9500, "period": "M+3", "surcharge": 50000 },
       { "id": "kt-365care", "name": "365폰케어 파손보험", "price": null, "period": "M+3", "note": "기종별 상이", "surcharge": 20000 }
     ],
     "lgu": [
