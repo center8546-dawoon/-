@@ -131,17 +131,17 @@
 
   "addons": {
     "skt": [
-      { "id": "skt-smartcall3", "name": "마이스마트콜3", "price": 3500, "period": "M+1", "surcharge": 20000 },
+      { "id": "skt-smartcall3", "name": "마이스마트콜3", "price": 3500, "period": "M+1", "surcharge": 30000 },
       { "id": "skt-tallcare", "name": "T ALL케어 보험", "price": null, "period": "M+1", "note": "기종별 상이", "surcharge": 20000 }
     ],
     "kt": [
-      { "id": "kt-pilsu", "name": "필수팩", "price": 9900, "period": "M+4", "surcharge": 50000 },
-      { "id": "kt-365care", "name": "365폰케어 파손보험", "price": null, "period": "M+3", "note": "기종별 상이", "surcharge": 20000 }
+      { "id": "kt-pilsu", "name": "필수팩", "price": 9900, "period": "M+4", "surcharge": 80000 },
+      { "id": "kt-365care", "name": "365폰케어 파손보험", "price": null, "period": "M+3", "note": "기종별 상이", "surcharge": 50000 }
     ],
     "lgu": [
-      { "id": "lgu-kyobo", "name": "교보문고sam + 구글원", "price": 16500, "period": "100일", "surcharge": 50000 },
-      { "id": "lgu-vcoloring", "name": "V컬러링음악감상 + 벨링콘텐츠팩", "price": 15400, "period": "100일", "surcharge": 40000 },
-      { "id": "lgu-phonepass", "name": "폰교체패스", "price": null, "period": "100일", "note": "기종별 상이", "surcharge": 30000 }
+      { "id": "lgu-kyobo", "name": "교보문고sam + 구글원", "price": 16500, "period": "100일", "surcharge": 60000 },
+      { "id": "lgu-vcoloring", "name": "V컬러링음악감상 + 벨링콘텐츠팩", "price": 15400, "period": "100일", "surcharge": 60000 },
+      { "id": "lgu-phonepass", "name": "폰교체패스", "price": null, "period": "100일", "note": "기종별 상이", "surcharge": 60000 }
     ]
   },
 
