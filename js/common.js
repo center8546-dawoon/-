@@ -93,17 +93,15 @@
     }
   }
 
-  // 약도: 키 없이 쓰는 구글 지도 임베드. 좌표(lat,lng)가 있으면 좌표로, 없으면 주소로 위치를 찾음
-  function mapEmbed(b) {
-    const q = (b.lat && b.lng) ? (b.lat + ',' + b.lng) : (b.mapQuery || b.address || '').trim();
-    if (!q) return '';
-    const src = 'https://maps.google.com/maps?q=' + encodeURIComponent(q) + '&z=17&hl=ko&output=embed';
-    return '<div class="branch-map"><iframe src="' + esc(src) + '" title="' + esc(b.name) + ' 약도" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>';
+  // 매장 사진: data.json 지점의 photo 경로가 있으면 카드 오른쪽(모바일은 아래)에 표시
+  function storePhoto(b) {
+    if (!b.photo) return '';
+    return '<figure class="branch-photo"><img src="' + esc(b.photo) + '" alt="' + esc(b.name) + ' 매장 정면 사진" loading="lazy" decoding="async"></figure>';
   }
 
   function branchCard(b) {
     const l = mapLinks(b);
-    const m = mapEmbed(b);
+    const m = storePhoto(b);
     return '<article class="card branch-card' + (m ? ' has-map' : '') + '"><div class="branch-body">' +
       '<h3><span>' + esc(b.name) + '</span><a class="muted" href="/' + esc(b.slug) + '/">자세히 ›</a></h3>' +
       '<dl>' +
