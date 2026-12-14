@@ -1,7 +1,11 @@
-/* 상담 예약: 지점 고르기 → 이름·연락처 → 완료. 저장은 Netlify Forms(접수 시 이메일 알림) */
+/* 상담 예약: 지점 고르기 → 이름·연락처 → 완료.
+   접수는 Web3Forms로 보내고, Web3Forms가 가입한 메일 주소로 알림 메일을 보냄.
+   (Cloudflare Pages에는 Netlify Forms가 없어서 바꿈) */
 (function () {
   'use strict';
   const S = window.Store;
+  // Web3Forms에서 받은 Access Key를 따옴표 안에 붙여 넣기
+  const WEB3FORMS_KEY = '7ac233ee-bc7a-41a2-afec-1b0eb22a4d64';
   const $ = (sel) => document.querySelector(sel);
 
   function describe(data, q) {
@@ -77,14 +81,33 @@
       if (name.length < 2) { err.textContent = '이름을 2글자 이상 적어 주세요.'; form.elements.name.focus(); return; }
       if (!/^01\d{8,9}$/.test(phone)) { err.textContent = '휴대폰 번호를 정확히 적어 주세요. (예: 010-1234-5678)'; form.elements.phone.focus(); return; }
       if (!form.elements.agree.checked) { err.textContent = '개인정보 수집·이용에 동의해 주셔야 예약할 수 있어요.'; form.elements.agree.focus(); return; }
+      if (form.elements['bot-field'].value) return; // 스팸 로봇이 채운 경우 조용히 무시
       err.textContent = '';
       const btn = form.querySelector('[type="submit"]');
       btn.disabled = true;
       btn.textContent = '보내는 중…';
-      const body = new URLSearchParams(new FormData(form)).toString();
-      fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: body })
-        .then((r) => {
-          if (!r.ok) throw new Error('HTTP ' + r.status);
+      const fd = new FormData(form);
+      const payload = {
+        access_key: WEB3FORMS_KEY,
+        subject: '[상담 예약] ' + name + ' / ' + (fd.get('branch') || ''),
+        from_name: '휴대폰성지 홈페이지',
+        지점: fd.get('branch') || '',
+        이름: name,
+        휴대폰: fd.get('phone') || '',
+        방문희망: fd.get('visit') || '',
+        궁금한점: fd.get('memo') || '',
+        상담조건: fd.get('conditions') || '',
+        개인정보동의: fd.get('agree') || ''
+      };
+      fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(payload)
+      })
+        .then((r) => r.json().then((j) => {
+          if (!r.ok || !j.success) throw new Error('HTTP ' + r.status + ' ' + (j.message || ''));
+        }))
+        .then(() => {
           $('#done-branch').textContent = form.querySelector('input[name="branch"]:checked').value;
           $('#done-name').textContent = name;
           form.reset();
