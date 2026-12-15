@@ -88,7 +88,7 @@
       "id": "iphone17", "name": "아이폰 17", "image": "/assets/phones/iphone17.webp", "featured": false,
       "releasePrice": 1452000,
       "prices": {
-        "skt": { "mnp": { "common": 450000, "extra": 410000 }, "change": { "common": 450000, "extra": 480000 } },
+        "skt": { "mnp": { "common": 450000, "extra": 350000 }, "change": { "common": 450000, "extra": 430000 } },
         "kt":  { "mnp": { "common": 500000, "extra": 620000 }, "change": { "common": 450000, "extra": 560000 } },
         "lgu": { "mnp": { "common": 550000, "extra": 570000 }, "change": { "common": 450000, "extra": 320000 } }
       }
