@@ -71,7 +71,7 @@
       "releasePrice": 2278100,
       "prices": {
         "skt": { "mnp": { "common": 600000, "extra": 550000 }, "change": { "common": 600000, "extra": 690000 } },
-        "kt":  { "mnp": { "common": 600000, "extra": 670000 }, "change": { "common": 600000, "extra": 560000 } },
+        "kt":  { "mnp": { "common": 600000, "extra": 690000 }, "change": { "common": 600000, "extra": 560000 } },
         "lgu": { "mnp": { "common": 600000, "extra": 720000 }, "change": { "common": 600000, "extra": 800000 } }
       }
     },
