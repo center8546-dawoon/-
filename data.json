@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-15",
+  "updated": "2026-12-16",
   "priceNote": "공통지원금은 기준 요금제(SKT 베스트109 · KT 번호이동 초이스120 / 기기변경 초이스110 · LG U+ 플러스플랜115) 기준이며, 공통지원금을 받으면 요금제를 186일 유지해야 합니다. 추가지원금은 매장 문의.",
 
   "store": {
@@ -44,7 +44,7 @@
       "releasePrice": 1403600,
       "prices": {
         "skt": { "mnp": { "common": 750000, "extra": 600000 }, "change": { "common": 750000, "extra": 500000 } },
-        "kt":  { "mnp": { "common": 750000, "extra": 740000 }, "change": { "common": 750000, "extra": 650000 } },
+        "kt":  { "mnp": { "common": 750000, "extra": 710000 }, "change": { "common": 750000, "extra": 650000 } },
         "lgu": { "mnp": { "common": 750000, "extra": 900000 }, "change": { "common": 750000, "extra": 710000 } }
       }
     },
@@ -53,7 +53,7 @@
       "releasePrice": 1797400,
       "prices": {
         "skt": { "mnp": { "common": 600000, "extra": 600000 }, "change": { "common": 600000, "extra": 500000 } },
-        "kt":  { "mnp": { "common": 600000, "extra": 660000 }, "change": { "common": 600000, "extra": 440000 } },
+        "kt":  { "mnp": { "common": 600000, "extra": 630000 }, "change": { "common": 600000, "extra": 440000 } },
         "lgu": { "mnp": { "common": 600000, "extra": 900000 }, "change": { "common": 600000, "extra": 580000 } }
       }
     },
@@ -62,7 +62,7 @@
       "releasePrice": 1683000,
       "prices": {
         "skt": { "mnp": { "common": 500000, "extra": 690000 }, "change": { "common": 500000, "extra": 540000 } },
-        "kt":  { "mnp": { "common": 600000, "extra": 540000 }, "change": { "common": 600000, "extra": 500000 } },
+        "kt":  { "mnp": { "common": 600000, "extra": 510000 }, "change": { "common": 600000, "extra": 500000 } },
         "lgu": { "mnp": { "common": 700000, "extra": 650000 }, "change": { "common": 700000, "extra": 610000 } }
       }
     },
@@ -71,7 +71,7 @@
       "releasePrice": 2278100,
       "prices": {
         "skt": { "mnp": { "common": 600000, "extra": 550000 }, "change": { "common": 600000, "extra": 690000 } },
-        "kt":  { "mnp": { "common": 600000, "extra": 690000 }, "change": { "common": 600000, "extra": 560000 } },
+        "kt":  { "mnp": { "common": 600000, "extra": 660000 }, "change": { "common": 600000, "extra": 560000 } },
         "lgu": { "mnp": { "common": 600000, "extra": 720000 }, "change": { "common": 600000, "extra": 800000 } }
       }
     },
@@ -80,7 +80,7 @@
       "releasePrice": 2577300,
       "prices": {
         "skt": { "mnp": { "common": 600000, "extra": 690000 }, "change": { "common": 600000, "extra": 540000 } },
-        "kt":  { "mnp": { "common": 600000, "extra": 540000 }, "change": { "common": 600000, "extra": 500000 } },
+        "kt":  { "mnp": { "common": 600000, "extra": 510000 }, "change": { "common": 600000, "extra": 500000 } },
         "lgu": { "mnp": { "common": 700000, "extra": 650000 }, "change": { "common": 700000, "extra": 610000 } }
       }
     },
@@ -89,7 +89,7 @@
       "releasePrice": 1452000,
       "prices": {
         "skt": { "mnp": { "common": 450000, "extra": 350000 }, "change": { "common": 450000, "extra": 430000 } },
-        "kt":  { "mnp": { "common": 500000, "extra": 620000 }, "change": { "common": 450000, "extra": 560000 } },
+        "kt":  { "mnp": { "common": 500000, "extra": 590000 }, "change": { "common": 450000, "extra": 560000 } },
         "lgu": { "mnp": { "common": 550000, "extra": 570000 }, "change": { "common": 450000, "extra": 320000 } }
       }
     },
@@ -98,7 +98,7 @@
       "releasePrice": 1991000,
       "prices": {
         "skt": { "mnp": { "common": 450000, "extra": 550000 }, "change": { "common": 450000, "extra": 420000 } },
-        "kt":  { "mnp": { "common": 450000, "extra": 680000 }, "change": { "common": 450000, "extra": 510000 } },
+        "kt":  { "mnp": { "common": 450000, "extra": 650000 }, "change": { "common": 450000, "extra": 510000 } },
         "lgu": { "mnp": { "common": 450000, "extra": 830000 }, "change": { "common": 450000, "extra": 530000 } }
       }
     }
