@@ -43,7 +43,7 @@
       "id": "s26", "name": "갤럭시 S26", "image": "/assets/phones/s26.webp", "featured": true,
       "releasePrice": 1403600,
       "prices": {
-        "skt": { "mnp": { "common": 750000, "extra": 640000 }, "change": { "common": 750000, "extra": 480000 } },
+        "skt": { "mnp": { "common": 750000, "extra": 540000 }, "change": { "common": 750000, "extra": 480000 } },
         "kt":  { "mnp": { "common": 750000, "extra": 650000 }, "change": { "common": 750000, "extra": 580000 } },
         "lgu": { "mnp": { "common": 750000, "extra": 920000 }, "change": { "common": 750000, "extra": 710000 } }
       }
@@ -52,7 +52,7 @@
       "id": "s26-ultra", "name": "갤럭시 S26 울트라", "image": "/assets/phones/s26-ultra.webp", "featured": false,
       "releasePrice": 1797400,
       "prices": {
-        "skt": { "mnp": { "common": 600000, "extra": 640000 }, "change": { "common": 600000, "extra": 480000 } },
+        "skt": { "mnp": { "common": 600000, "extra": 540000 }, "change": { "common": 600000, "extra": 480000 } },
         "kt":  { "mnp": { "common": 600000, "extra": 530000 }, "change": { "common": 600000, "extra": 420000 } },
         "lgu": { "mnp": { "common": 600000, "extra": 920000 }, "change": { "common": 600000, "extra": 580000 } }
       }
