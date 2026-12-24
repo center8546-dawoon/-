@@ -32,7 +32,7 @@
       return '<article class="slide" role="group" aria-roledescription="slide" aria-label="' + (i + 1) + ' / ' + phones.length + '">' +
         '<div class="slide-media">' + media(p) + '</div><div>' +
         '<span class="badge">이번 주 추천</span><h3>' + S.esc(p.name) + '</h3>' +
-        (b ? '<p class="from">' + S.esc(b.carrier.name) + ' ' + S.esc(b.type.name) + ' 기기값</p><p class="price">' + S.won(S.round10k(b.device)) + '</p>'
+        (b ? '<p class="from">' + S.esc(b.carrier.name) + ' ' + S.esc(b.type.name) + ' 기기값</p><p class="price">' + S.won(S.cut10k(b.device)) + '</p>'
            : '<p class="from">기기값</p><p class="price">' + S.ASK + '</p>') +
         '<button type="button" class="btn btn-outline" data-open="' + S.esc(p.id) + '">조건 계산해 보기</button>' +
         '</div></article>';
@@ -99,7 +99,7 @@
       if (!has) return '<td class="v na' + k + '">–</td>';
       const d = S.devicePrice(p, cid, tid, 'support');
       if (!d) return '<td class="v ask' + k + '"' + attrs + ' title="매장 문의"><button type="button">문의</button></td>';
-      const man = Math.round(d.raw / 10000);
+      const man = d.raw < 0 ? Math.round(d.raw / 10000) : Math.floor(d.raw / 10000);
       return '<td class="v' + k + (man < 0 ? ' neg' : '') + '"' + attrs + '><button type="button" aria-label="' +
         S.esc(p.name) + ' 기기값 ' + man + '만원">' + man + '</button></td>';
     }

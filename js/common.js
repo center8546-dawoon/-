@@ -42,6 +42,7 @@
   const isNum = (v) => typeof v === 'number' && isFinite(v);
   const won = (n) => Math.round(n).toLocaleString('ko-KR') + '원';
   const round10k = (n) => Math.round(n / 10000) * 10000;
+  const cut10k = (n) => Math.floor(n / 10000) * 10000; // 기기값: 천원 단위 이하 생략
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const telHref = (t) => 'tel:' + String(t || '').replace(/[^0-9+]/g, '');
 
@@ -163,7 +164,7 @@
     console.error(err);
   }
 
-  window.Store = { TYPES, ASK, isNum, won, round10k, esc, telHref, loadData, devicePrice, monthlyInstallment, fmtDate, mapLinks, fillStore, branchCard, showError };
+  window.Store = { TYPES, ASK, isNum, won, round10k, cut10k, esc, telHref, loadData, devicePrice, monthlyInstallment, fmtDate, mapLinks, fillStore, branchCard, showError };
 
   document.addEventListener('DOMContentLoaded', () => {
     // 지금 보는 메뉴 표시

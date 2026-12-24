@@ -101,7 +101,7 @@
     html += row('출고가', S.won(d.release));
     html += row('공통지원금', isSel ? '해당 없음' : '−' + S.won(d.common), isSel ? '' : 'minus');
     html += row('추가지원금', '−' + S.won(d.extra), 'minus');
-    html += row('기기값 (실구매가)', S.won(S.round10k(d.device)), 'sum');
+    html += row('기기값 (실구매가)', S.won(S.cut10k(d.device)), 'sum');
     if (d.raw < 0) html += row('추가 지원 (기기값 0원 + 지원)', S.won(S.round10k(-d.raw)), 'minus');
 
     const inst = S.monthlyInstallment(d.device, months, rate);
@@ -125,7 +125,7 @@
     } else {
       html += '<div class="total-box"><span>한 달에 내는 돈</span><strong>' + S.won(inst + planFee + addFee) + '</strong></div>';
     }
-    html += '<p class="calc-note">기기값은 만원 단위로 반올림해 보여 드립니다. 월 금액은 매장이 등록한 요금 기준의 참고 금액이며, 실제 청구액은 통신사 정책·할인 조건에 따라 달라질 수 있습니다.</p>';
+    html += '<p class="calc-note">기기값은 천원 단위 이하를 생략해 보여 드리며, 월 할부금은 생략 전 금액으로 계산합니다. 월 금액은 매장이 등록한 요금 기준의 참고 금액이며, 실제 청구액은 통신사 정책·할인 조건에 따라 달라질 수 있습니다.</p>';
     box.innerHTML = html;
     updateReserve();
   }
