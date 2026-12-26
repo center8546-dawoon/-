@@ -43,7 +43,7 @@
       "id": "s26", "name": "갤럭시 S26", "image": "/assets/phones/s26.webp", "featured": true,
       "releasePrice": 1403600,
       "prices": {
-        "skt": { "mnp": { "common": 750000, "extra": 570000 }, "change": { "common": 750000, "extra": 560000 } },
+        "skt": { "mnp": { "common": 750000, "extra": 570000 }, "change": { "common": 750000, "extra": 650000 } },
         "kt":  { "mnp": { "common": 750000, "extra": 830000 }, "change": { "common": 750000, "extra": 650000 } },
         "lgu": { "mnp": { "common": 750000, "extra": 990000 }, "change": { "common": 750000, "extra": 780000 } }
       }
