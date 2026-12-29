@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26",
+  "updated": "2026-12-29",
   "priceNote": "공통지원금은 기준 요금제(SKT 베스트109 · KT 번호이동 초이스120 / 기기변경 초이스110 · LG U+ 플러스플랜115) 기준이며, 공통지원금을 받으면 요금제를 186일 유지해야 합니다. 추가지원금은 매장 문의.",
 
   "store": {
@@ -43,45 +43,45 @@
       "id": "s26", "name": "갤럭시 S26", "image": "/assets/phones/s26.webp", "featured": true,
       "releasePrice": 1403600,
       "prices": {
-        "skt": { "mnp": { "common": 750000, "extra": 570000 }, "change": { "common": 750000, "extra": 650000 } },
-        "kt":  { "mnp": { "common": 750000, "extra": 830000 }, "change": { "common": 750000, "extra": 650000 } },
-        "lgu": { "mnp": { "common": 750000, "extra": 990000 }, "change": { "common": 750000, "extra": 780000 } }
+        "skt": { "mnp": { "common": 750000, "extra": 550000 }, "change": { "common": 750000, "extra": 560000 } },
+        "kt":  { "mnp": { "common": 750000, "extra": 710000 }, "change": { "common": 750000, "extra": 610000 } },
+        "lgu": { "mnp": { "common": 750000, "extra": 1030000 }, "change": { "common": 750000, "extra": 760000 } }
       }
     },
     {
       "id": "s26-ultra", "name": "갤럭시 S26 울트라", "image": "/assets/phones/s26-ultra.webp", "featured": false,
       "releasePrice": 1797400,
       "prices": {
-        "skt": { "mnp": { "common": 600000, "extra": 570000 }, "change": { "common": 600000, "extra": 540000 } },
-        "kt":  { "mnp": { "common": 600000, "extra": 730000 }, "change": { "common": 600000, "extra": 470000 } },
-        "lgu": { "mnp": { "common": 600000, "extra": 990000 }, "change": { "common": 600000, "extra": 650000 } }
+        "skt": { "mnp": { "common": 600000, "extra": 550000 }, "change": { "common": 600000, "extra": 490000 } },
+        "kt":  { "mnp": { "common": 600000, "extra": 610000 }, "change": { "common": 600000, "extra": 450000 } },
+        "lgu": { "mnp": { "common": 600000, "extra": 1030000 }, "change": { "common": 600000, "extra": 630000 } }
       }
     },
     {
       "id": "flip8", "name": "갤럭시 Z 플립8", "image": "/assets/phones/flip8.webp", "featured": false,
       "releasePrice": 1683000,
       "prices": {
-        "skt": { "mnp": { "common": 500000, "extra": 650000 }, "change": { "common": 500000, "extra": 580000 } },
-        "kt":  { "mnp": { "common": 600000, "extra": 630000 }, "change": { "common": 600000, "extra": 530000 } },
-        "lgu": { "mnp": { "common": 700000, "extra": 720000 }, "change": { "common": 700000, "extra": 680000 } }
+        "skt": { "mnp": { "common": 500000, "extra": 630000 }, "change": { "common": 500000, "extra": 530000 } },
+        "kt":  { "mnp": { "common": 600000, "extra": 510000 }, "change": { "common": 600000, "extra": 510000 } },
+        "lgu": { "mnp": { "common": 700000, "extra": 700000 }, "change": { "common": 700000, "extra": 660000 } }
       }
     },
     {
       "id": "fold8-wide", "name": "갤럭시 Z 폴드8 와이드", "image": "/assets/phones/fold8-wide.webp", "featured": true,
       "releasePrice": 2278100,
       "prices": {
-        "skt": { "mnp": { "common": 600000, "extra": 510000 }, "change": { "common": 600000, "extra": 720000 } },
-        "kt":  { "mnp": { "common": 600000, "extra": 760000 }, "change": { "common": 600000, "extra": 590000 } },
-        "lgu": { "mnp": { "common": 600000, "extra": 790000 }, "change": { "common": 600000, "extra": 870000 } }
+        "skt": { "mnp": { "common": 600000, "extra": 490000 }, "change": { "common": 600000, "extra": 670000 } },
+        "kt":  { "mnp": { "common": 600000, "extra": 640000 }, "change": { "common": 600000, "extra": 570000 } },
+        "lgu": { "mnp": { "common": 600000, "extra": 770000 }, "change": { "common": 600000, "extra": 850000 } }
       }
     },
     {
       "id": "fold8-ultra", "name": "갤럭시 Z 폴드8 울트라", "image": "/assets/phones/fold8-ultra.webp", "featured": false,
       "releasePrice": 2577300,
       "prices": {
-        "skt": { "mnp": { "common": 600000, "extra": 650000 }, "change": { "common": 600000, "extra": 580000 } },
-        "kt":  { "mnp": { "common": 600000, "extra": 630000 }, "change": { "common": 600000, "extra": 530000 } },
-        "lgu": { "mnp": { "common": 700000, "extra": 830000 }, "change": { "common": 700000, "extra": 790000 } }
+        "skt": { "mnp": { "common": 600000, "extra": 630000 }, "change": { "common": 600000, "extra": 530000 } },
+        "kt":  { "mnp": { "common": 600000, "extra": 510000 }, "change": { "common": 600000, "extra": 510000 } },
+        "lgu": { "mnp": { "common": 700000, "extra": 810000 }, "change": { "common": 700000, "extra": 770000 } }
       }
     },
     {
@@ -89,17 +89,17 @@
       "releasePrice": 1452000,
       "prices": {
         "skt": { "mnp": { "common": 450000, "extra": 350000 }, "change": { "common": 450000, "extra": 420000 } },
-        "kt":  { "mnp": { "common": 500000, "extra": 610000 }, "change": { "common": 450000, "extra": 590000 } },
-        "lgu": { "mnp": { "common": 550000, "extra": 640000 }, "change": { "common": 450000, "extra": 390000 } }
+        "kt":  { "mnp": { "common": 500000, "extra": 590000 }, "change": { "common": 450000, "extra": 570000 } },
+        "lgu": { "mnp": { "common": 550000, "extra": 620000 }, "change": { "common": 450000, "extra": 370000 } }
       }
     },
     {
       "id": "iphone18pro", "name": "아이폰 18 Pro", "image": "/assets/phones/iphone18pro.webp", "featured": true,
       "releasePrice": 1991000,
       "prices": {
-        "skt": { "mnp": { "common": 450000, "extra": 510000 }, "change": { "common": 450000, "extra": 430000 } },
-        "kt":  { "mnp": { "common": 450000, "extra": 770000 }, "change": { "common": 450000, "extra": 540000 } },
-        "lgu": { "mnp": { "common": 450000, "extra": 890000 }, "change": { "common": 450000, "extra": 700000 } }
+        "skt": { "mnp": { "common": 450000, "extra": 490000 }, "change": { "common": 450000, "extra": 380000 } },
+        "kt":  { "mnp": { "common": 450000, "extra": 650000 }, "change": { "common": 450000, "extra": 520000 } },
+        "lgu": { "mnp": { "common": 450000, "extra": 920000 }, "change": { "common": 450000, "extra": 680000 } }
       }
     }
   ],
