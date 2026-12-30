@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "priceNote": "공통지원금은 기준 요금제(SKT 베스트109 · KT 번호이동 초이스120 / 기기변경 초이스110 · LG U+ 플러스플랜115) 기준이며, 공통지원금을 받으면 요금제를 186일 유지해야 합니다. 추가지원금은 매장 문의.",
 
   "store": {
@@ -44,8 +44,8 @@
       "releasePrice": 1403600,
       "prices": {
         "skt": { "mnp": { "common": 750000, "extra": 550000 }, "change": { "common": 750000, "extra": 560000 } },
-        "kt":  { "mnp": { "common": 750000, "extra": 710000 }, "change": { "common": 750000, "extra": 610000 } },
-        "lgu": { "mnp": { "common": 750000, "extra": 1030000 }, "change": { "common": 750000, "extra": 760000 } }
+        "kt":  { "mnp": { "common": 750000, "extra": 760000 }, "change": { "common": 750000, "extra": 610000 } },
+        "lgu": { "mnp": { "common": 750000, "extra": 970000 }, "change": { "common": 750000, "extra": 760000 } }
       }
     },
     {
@@ -53,8 +53,8 @@
       "releasePrice": 1797400,
       "prices": {
         "skt": { "mnp": { "common": 600000, "extra": 550000 }, "change": { "common": 600000, "extra": 490000 } },
-        "kt":  { "mnp": { "common": 600000, "extra": 610000 }, "change": { "common": 600000, "extra": 450000 } },
-        "lgu": { "mnp": { "common": 600000, "extra": 1030000 }, "change": { "common": 600000, "extra": 630000 } }
+        "kt":  { "mnp": { "common": 600000, "extra": 660000 }, "change": { "common": 600000, "extra": 450000 } },
+        "lgu": { "mnp": { "common": 600000, "extra": 970000 }, "change": { "common": 600000, "extra": 630000 } }
       }
     },
     {
@@ -62,7 +62,7 @@
       "releasePrice": 1683000,
       "prices": {
         "skt": { "mnp": { "common": 500000, "extra": 630000 }, "change": { "common": 500000, "extra": 530000 } },
-        "kt":  { "mnp": { "common": 600000, "extra": 510000 }, "change": { "common": 600000, "extra": 510000 } },
+        "kt":  { "mnp": { "common": 600000, "extra": 560000 }, "change": { "common": 600000, "extra": 510000 } },
         "lgu": { "mnp": { "common": 700000, "extra": 700000 }, "change": { "common": 700000, "extra": 660000 } }
       }
     },
@@ -71,7 +71,7 @@
       "releasePrice": 2278100,
       "prices": {
         "skt": { "mnp": { "common": 600000, "extra": 490000 }, "change": { "common": 600000, "extra": 670000 } },
-        "kt":  { "mnp": { "common": 600000, "extra": 640000 }, "change": { "common": 600000, "extra": 570000 } },
+        "kt":  { "mnp": { "common": 600000, "extra": 690000 }, "change": { "common": 600000, "extra": 570000 } },
         "lgu": { "mnp": { "common": 600000, "extra": 770000 }, "change": { "common": 600000, "extra": 850000 } }
       }
     },
@@ -80,7 +80,7 @@
       "releasePrice": 2577300,
       "prices": {
         "skt": { "mnp": { "common": 600000, "extra": 630000 }, "change": { "common": 600000, "extra": 530000 } },
-        "kt":  { "mnp": { "common": 600000, "extra": 510000 }, "change": { "common": 600000, "extra": 510000 } },
+        "kt":  { "mnp": { "common": 600000, "extra": 560000 }, "change": { "common": 600000, "extra": 510000 } },
         "lgu": { "mnp": { "common": 700000, "extra": 810000 }, "change": { "common": 700000, "extra": 770000 } }
       }
     },
@@ -97,9 +97,9 @@
       "id": "iphone18pro", "name": "아이폰 18 Pro", "image": "/assets/phones/iphone18pro.webp", "featured": true,
       "releasePrice": 1991000,
       "prices": {
-        "skt": { "mnp": { "common": 450000, "extra": 490000 }, "change": { "common": 450000, "extra": 380000 } },
-        "kt":  { "mnp": { "common": 450000, "extra": 650000 }, "change": { "common": 450000, "extra": 520000 } },
-        "lgu": { "mnp": { "common": 450000, "extra": 920000 }, "change": { "common": 450000, "extra": 680000 } }
+        "skt": { "mnp": { "common": 450000, "extra": 490000 }, "change": { "common": 450000, "extra": 280000 } },
+        "kt":  { "mnp": { "common": 450000, "extra": 700000 }, "change": { "common": 450000, "extra": 520000 } },
+        "lgu": { "mnp": { "common": 450000, "extra": 870000 }, "change": { "common": 450000, "extra": 680000 } }
       }
     }
   ],
