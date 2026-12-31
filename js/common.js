@@ -38,6 +38,7 @@
     { id: 'new', name: '신규' }
   ];
   const ASK = '매장 문의';
+  const EXTRA_SHOWN = 200000; // 추가지원금으로 표시하는 금액
 
   const isNum = (v) => typeof v === 'number' && isFinite(v);
   const won = (n) => Math.round(n).toLocaleString('ko-KR') + '원';
@@ -70,7 +71,8 @@
     return {
       release: phone.releasePrice,
       common: common,
-      extra: extra,
+      extra: Math.min(extra, EXTRA_SHOWN),          // 추가지원금은 20만원까지 표시
+      store: Math.max(0, extra - EXTRA_SHOWN),      // 나머지는 매장지원금으로 표시
       raw: phone.releasePrice - common - extra,
       device: Math.max(0, phone.releasePrice - common - extra)
     };
